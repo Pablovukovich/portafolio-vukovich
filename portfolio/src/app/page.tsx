@@ -1,11 +1,10 @@
-
 "use client";
 
 import Header from "@/components/secciones/header/Header";
+import { TechMarquee } from "@/components/secciones/header/TechMarquee";
 import { SobreMi } from "@/components/secciones/aboutMe/SobreMi";
 import { Skills } from "@/components/secciones/skills/Skills";
 import { Proyectos } from "@/components/secciones/proyectos/Proyectos";
-
 import { Contacto } from "@/components/secciones/contacto/Contacto";
 import {
   type SectionKey,
@@ -18,58 +17,50 @@ export default function Home() {
   return (
     <main
       ref={(node) => setSectionNode("top", node)}
-      className="mx-auto w-full max-w-6xl px-4 pb-20 pt-10 sm:pt-16"
+      className="relative w-full overflow-x-clip scroll-mt-28"
     >
+      {/* ambient glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [background:radial-gradient(1100px_600px_at_78%_4%,rgba(140,52,78,0.42),transparent_62%),radial-gradient(900px_520px_at_8%_14%,rgba(228,127,163,0.10),transparent_60%)]"
+      />
+
       <Header />
+      <TechMarquee />
 
-      <SectionLabel section="sobreMi" label="SOBRE MI" />
-      <SobreMi />
-
-      <SectionLabel
-        section="skills"
-        label="SKILLS"
-        className="mt-16"
-      />
-      <Skills />
-
-      <SectionLabel
-        section="proyectos"
-        label="PROYECTOS"
-        className="mt-16"
-      />
-      <Proyectos />
-
-      <SectionLabel
-        section="contacto"
-        label="CONTACTO"
-        className="mt-24"
-      />
-      <Contacto />
+      <Section section="sobreMi" className="pt-32">
+        <SobreMi />
+      </Section>
+      <Section section="skills">
+        <Skills />
+      </Section>
+      <Section section="proyectos">
+        <Proyectos />
+      </Section>
+      <Section section="contacto" className="pt-28 pb-24">
+        <Contacto />
+      </Section>
     </main>
   );
 }
 
-function SectionLabel({
+function Section({
   section,
-  label,
   className,
+  children,
 }: {
   section: SectionKey;
-  label: string;
   className?: string;
+  children: React.ReactNode;
 }) {
   const { setSectionNode } = useSectionNavigation();
 
   return (
     <section
       ref={(node) => setSectionNode(section, node)}
-      className={`mt-14 scroll-mt-28 ${className ?? ""}`.trim()}
+      className={`relative scroll-mt-24 px-4 sm:px-6 ${className ?? "pt-24 pb-14"}`}
     >
-      <div className="mb-6 flex items-center justify-center">
-        <div className="rounded-xl bg-[rgba(20,8,12,0.9)] px-10 py-3 text-sm font-semibold tracking-wide text-[rgba(255,255,255,0.86)] shadow-[0_16px_40px_-22px_rgba(40,10,20,0.25)]">
-          {label}
-        </div>
-      </div>
+      <div className="mx-auto w-full max-w-6xl">{children}</div>
     </section>
   );
 }

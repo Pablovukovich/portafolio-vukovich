@@ -203,4 +203,269 @@
 
 .animate-logo {
   animation: logoAnim 1s ease forwards, float 4s ease-in-out infinite;
-} 
+}
+
+/* ───────────── Redesign: motion + 3D ───────────── */
+
+@keyframes pvFloat {
+  0%, 100% { transform: translateY(0) rotateZ(-2deg); }
+  50% { transform: translateY(-18px) rotateZ(2deg); }
+}
+@keyframes pvSpinA {
+  from { transform: rotateX(74deg) rotateZ(0deg); }
+  to { transform: rotateX(74deg) rotateZ(360deg); }
+}
+@keyframes pvSpinB {
+  from { transform: rotateX(62deg) rotateY(18deg) rotateZ(360deg); }
+  to { transform: rotateX(62deg) rotateY(18deg) rotateZ(0deg); }
+}
+@keyframes pvGrid {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 72px, 0 0; }
+}
+@keyframes pvMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pvShimmer {
+  to { background-position: 220% center; }
+}
+@keyframes pvGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.12); }
+}
+@keyframes pvDot {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(14px); opacity: 0; }
+}
+@keyframes pvOrbit {
+  from { transform: rotate(0deg) translateX(var(--orbit, 210px)) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(var(--orbit, 210px)) rotate(-360deg); }
+}
+
+/* In a layer so Tailwind utilities (hidden, md:inline-flex, …) can override these. */
+@layer components {
+.pv-shimmer {
+  background: linear-gradient(100deg, #f7e9ee 0%, #f7e9ee 35%, #f4c2d3 45%, #e47fa3 50%, #f4c2d3 55%, #f7e9ee 65%, #f7e9ee 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pvShimmer 6s linear infinite;
+}
+.pv-floor {
+  background-image:
+    linear-gradient(rgba(244, 194, 211, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 194, 211, 0.16) 1px, transparent 1px);
+  background-size: 72px 72px, 72px 72px;
+  animation: pvGrid 3.5s linear infinite;
+}
+.pv-float { animation: pvFloat 7s ease-in-out infinite; }
+.pv-ring-a { animation: pvSpinA 18s linear infinite; }
+.pv-ring-b { animation: pvSpinB 26s linear infinite; }
+.pv-glow { animation: pvGlow 6s ease-in-out infinite; }
+.pv-orbit { animation: pvOrbit 14s linear infinite; }
+.pv-orbit-rev { animation: pvOrbit 22s linear infinite reverse; }
+.pv-marquee { animation: pvMarquee 38s linear infinite; }
+.pv-scroll-dot { animation: pvDot 1.8s ease-in-out infinite; }
+
+.pv-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(244, 194, 211, 0.12);
+  background: linear-gradient(160deg, rgba(40, 20, 29, 0.92), rgba(24, 13, 18, 0.92));
+}
+
+/* pointer-following tilt card (see components/ui/tilt-card.tsx) */
+.pv-tilt {
+  transform-style: preserve-3d;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.pv-tilt:hover {
+  border-color: rgba(244, 194, 211, 0.38);
+  box-shadow: 0 40px 80px -30px rgba(228, 127, 163, 0.45);
+}
+.pv-tilt .pv-spot {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 194, 211, 0.16), transparent 45%);
+}
+.pv-tilt:hover .pv-spot { opacity: 1; }
+.pv-tilt .pv-zoom {
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), filter 1s ease;
+  filter: saturate(0.85);
+}
+.pv-tilt:hover .pv-zoom {
+  transform: scale(1.08);
+  filter: saturate(1.1);
+}
+
+.pv-lift {
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.pv-lift:hover {
+  transform: translateY(-6px);
+  border-color: rgba(244, 194, 211, 0.34);
+}
+
+.pv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.pv-btn svg { transition: transform 0.25s ease; }
+.pv-btn:hover svg { transform: translate(3px, -3px); }
+.pv-btn:disabled { opacity: 0.6; cursor: progress; }
+.pv-btn-primary {
+  background: #f4c2d3;
+  color: #2a0f19;
+  box-shadow: 0 10px 30px -10px rgba(244, 194, 211, 0.55);
+}
+.pv-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -12px rgba(244, 194, 211, 0.75);
+}
+.pv-btn-ghost {
+  background: rgba(255, 255, 255, 0.03);
+  color: #f7e9ee;
+  border-color: rgba(244, 194, 211, 0.22);
+}
+.pv-btn-ghost:hover {
+  background: rgba(244, 194, 211, 0.1);
+  transform: translateY(-2px);
+}
+
+.pv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 194, 211, 0.16);
+  background: rgba(244, 194, 211, 0.06);
+  color: #ead5dd;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
+}
+.pv-chip:hover {
+  background: rgba(244, 194, 211, 0.16);
+  border-color: rgba(244, 194, 211, 0.4);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.pv-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 194, 211, 0.18);
+  background: rgba(18, 10, 13, 0.55);
+  color: #ead5dd;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.pv-arrow-link {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 194, 211, 0.2);
+  background: rgba(18, 10, 13, 0.5);
+  color: #f7e9ee;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.pv-arrow-link:hover {
+  background: #f4c2d3;
+  border-color: #f4c2d3;
+  color: #2a0f19;
+}
+
+.pv-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: #d9b3c1;
+}
+
+.pv-field {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(244, 194, 211, 0.18);
+  background: rgba(18, 10, 13, 0.6);
+  color: #f7e9ee;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.pv-field:focus {
+  border-color: #f4c2d3;
+  box-shadow: 0 0 0 4px rgba(244, 194, 211, 0.15);
+  background: rgba(18, 10, 13, 0.85);
+}
+.pv-field::placeholder { color: rgba(234, 213, 221, 0.5); }
+
+.pv-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: rgba(247, 233, 238, 0.72);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.pv-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f4c2d3, #e47fa3);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.pv-nav-link:hover { color: #f7e9ee; }
+.pv-nav-link:hover::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-shimmer, .pv-floor, .pv-float, .pv-ring-a, .pv-ring-b, .pv-glow,
+  .pv-orbit, .pv-orbit-rev, .pv-marquee, .pv-scroll-dot {
+    animation: none !important;
+  }
+  .pv-tilt .pv-zoom, .pv-lift, .pv-btn { transition: none !important; }
+}
+}

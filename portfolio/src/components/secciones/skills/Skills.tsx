@@ -1,44 +1,57 @@
+"use client";
 
-import { Card } from "@/components/ui/card";
+import { Reveal, SectionHeading } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/ui/tilt-card";
 
-
+const groups = [
+  {
+    title: "Frontend",
+    items: ["HTML", "CSS", "JavaScript", "React", "Tailwind", "Next.js", "TypeScript", "Java"],
+  },
+  {
+    title: "Backend",
+    items: ["Node.js", "Express", "MongoDB", "Postgres", "Spring Boot"],
+  },
+  {
+    title: "Diseño y herramientas",
+    items: ["Figma", "Photoshop", "Illustrator", "Git"],
+  },
+];
 
 export const Skills = () => {
   return (
-    <section className="grid gap-5 lg:grid-cols-3">
-        {[
-          {
-            title: "Frontend",
-            items: ["HTML", "CSS", "JavaScript", "React", "Tailwind", "Next.js", "TypeScript", "Java"],
-          },
-          {
-            title: "Backend",
-            items: ["Node.js", "Express", "MongoDB", "Postgres", "Spring Boot"],
-          },
-          {
-            title: "Diseño y herramientas",
-            items: ["Figma", "Photoshop", "Illustrator", "Git"],
-          },
-        ].map((group) => (
-          <Card
-            key={group.title}
-            className="rounded-3xl border-border/50 bg-card/35 p-6 shadow-[0_18px_40px_-22px_rgba(40,10,20,0.22)]"
-          >
-            <h3 className="mb-4 text-sm font-extrabold tracking-wide">
-              {group.title}
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {group.items.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-xl bg-[rgba(140,52,78,0.18)] px-4 py-3 text-xs font-semibold text-foreground/90 shadow-sm"
-                >
-                  {item}
+    <>
+      <SectionHeading index="02" label="SKILLS">
+        Mi stack.
+      </SectionHeading>
+
+      <div className="grid gap-5 lg:grid-cols-3">
+        {groups.map((group, index) => (
+          <Reveal key={group.title} delay={index * 0.08}>
+            <TiltCard className="flex h-full min-h-[280px] flex-col gap-5 p-8">
+              <div
+                aria-hidden="true"
+                className="absolute -top-16 -right-16 size-[200px] rounded-full bg-[radial-gradient(circle,rgba(228,127,163,0.22),transparent_70%)]"
+              />
+              <div className="relative flex items-center justify-between gap-4">
+                <h3 className="font-display m-0 text-[28px] font-extrabold text-[#f7e9ee]">
+                  {group.title}
+                </h3>
+                <span className="text-[13px] font-extrabold text-[#e47fa3]">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-              ))}
-            </div>
-          </Card>
+              </div>
+              <div className="relative flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span key={item} className="pv-chip">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </TiltCard>
+          </Reveal>
         ))}
-      </section>
-  )
-}
+      </div>
+    </>
+  );
+};

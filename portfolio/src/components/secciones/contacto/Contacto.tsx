@@ -1,26 +1,26 @@
 "use client";
 
+import { Check, Send } from "lucide-react";
 import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+
+import { Reveal } from "@/components/ui/reveal";
+
+type Status = "" | "sending" | "success" | "error";
 
 export const Contacto = () => {
-   const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [message, setMessage] = useState("");
-
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<Status>("");
+  const [feedback, setFeedback] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-   
 
     try {
       setStatus("sending");
-      setFeedback(""); 
+      setFeedback("");
 
-      // 1. Recolectamos los datos de los inputs usando FormData
       const formData = new FormData(e.currentTarget);
       const dataToSend = {
         name: formData.get("name") as string,
@@ -28,25 +28,19 @@ export const Contacto = () => {
         message: formData.get("message") as string,
       };
 
-      // 2. Despachamos la petición POST incluyendo el body con los datos
       const response = await fetch("/api/send", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(dataToSend),
       });
 
-      // Si el backend tiró error, tiramos un error acá para que vaya directo al catch
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(errorData.error || "Error al enviar el mensaje.");
       }
 
-      const result = await response.json();
-
       setStatus("success");
-      setFeedback("¡Mensaje enviado correctamente!");
+      setFeedback("¡Mensaje enviado! Te respondo pronto.");
       setName("");
       setEmail("");
       setMessage("");
@@ -60,75 +54,117 @@ export const Contacto = () => {
       );
     }
   };
-  const [status, setStatus] = React.useState("");
-  const [feedback, setFeedback] = React.useState("");
 
   return (
-    <section className="grid gap-6 rounded-3xl border border-border/50 bg-card/45 p-7 shadow-[0_26px_52px_-22px_rgba(40,10,20,0.18)] sm:p-10 lg:grid-cols-2">
-      <div>
-        <h2 className="font-display mb-3 text-3xl font-bold sm:text-4xl">
-          Hablemos.
-        </h2>
-        <p className="m-0 max-w-lg text-sm leading-7 text-muted-foreground">
-          Escribime por aca y el mensaje llega directo a mi email.
-        </p>
-      </div>
-      <form
-        className="grid gap-4"
-        action=""
-        method="post"
-        onSubmit={handleSubmit}
-      >
-        <div className="grid gap-2">
-          <Label htmlFor="name">Nombre</Label>
-          <Input
-            id="name"
-            name="name"
-            autoComplete="name"
-            className="h-11"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            className="h-11"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="message">Mensaje</Label>
-          <Textarea
-            id="message"
-            name="message"
-            className="min-h-28"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-          />
-        </div>
-        <Button
-          type="submit"
-          className="h-11 rounded-xl"
-          disabled={status === "sending"}
-        >
-          {status === "sending" ? "Enviando..." : "Enviar"}
-        </Button>
-        {feedback ? (
-          <p
-            className={`m-0 text-sm ${
-              status === "success" ? "text-emerald-600" : "text-destructive"
-            }`}
-          >
-            {feedback}
+    <Reveal>
+      <div className="pv-card grid gap-12 rounded-[36px]! p-7 sm:p-12 lg:grid-cols-2 lg:p-16">
+        <div
+          aria-hidden="true"
+          className="pv-glow pointer-events-none absolute -bottom-40 -left-32 size-[460px] rounded-full bg-[radial-gradient(circle,rgba(228,127,163,0.25),transparent_70%)]"
+        />
+
+        <div className="relative flex flex-col gap-5">
+          <p className="pv-eyebrow">04 — CONTACTO</p>
+          <h2 className="font-display m-0 text-[clamp(56px,8vw,104px)] leading-[0.9] font-black tracking-[-0.03em]">
+            <span className="pv-shimmer">Hablemos.</span>
+          </h2>
+          <p className="m-0 max-w-[380px] text-[17px] leading-relaxed text-[#d9c2cb]">
+            Escribime por acá y el mensaje llega directo a mi email.
           </p>
-        ) : null}
-      </form>
-    </section>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <a className="pv-chip" href="https://www.linkedin.com/in/pablo-vukovich/" target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a className="pv-chip" href="https://github.com/Pablovukovich" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <form className="relative flex flex-col gap-4" method="post" onSubmit={handleSubmit}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Nombre" htmlFor="name">
+              <input
+                id="name"
+                name="name"
+                autoComplete="name"
+                required
+                placeholder="Tu nombre"
+                className="pv-field"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </Field>
+            <Field label="Email" htmlFor="email">
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                placeholder="tu@email.com"
+                className="pv-field"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </Field>
+          </div>
+          <Field label="Mensaje" htmlFor="message">
+            <textarea
+              id="message"
+              name="message"
+              rows={6}
+              required
+              placeholder="Contame sobre tu proyecto..."
+              className="pv-field resize-y"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+            />
+          </Field>
+
+          <button
+            type="submit"
+            className="pv-btn pv-btn-primary min-h-[54px]! w-full"
+            disabled={status === "sending"}
+          >
+            {status === "sending" ? "Enviando..." : "Enviar mensaje"}
+            <Send className="size-4" aria-hidden="true" />
+          </button>
+
+          {feedback ? (
+            <p
+              role="status"
+              className={
+                status === "success"
+                  ? "m-0 flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-[rgba(244,194,211,0.35)] bg-[rgba(244,194,211,0.12)] px-4 font-bold text-[#f4c2d3]"
+                  : "m-0 text-sm text-destructive"
+              }
+            >
+              {status === "success" ? <Check className="size-[18px]" aria-hidden="true" /> : null}
+              {feedback}
+            </p>
+          ) : null}
+        </form>
+      </div>
+    </Reveal>
   );
 };
+
+function Field({
+  label,
+  htmlFor,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={htmlFor} className="text-[13px] font-bold text-[#e2ccd5]">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}

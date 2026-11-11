@@ -1,40 +1,91 @@
-import { Card } from "@/components/ui/card";
+"use client";
+
+import { Reveal, SectionHeading } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/ui/tilt-card";
+
+const apps = [
+  { initials: "PK", name: "Panel Knews", kind: "Administración" },
+  { initials: "BK", name: "Blog Knews", kind: "Noticias" },
+  { initials: "KP", name: "K-Play", kind: "Streaming" },
+  { initials: "PT", name: "Pinkterest", kind: "Red visual" },
+  { initials: "KM", name: "K-Music", kind: "Música" },
+];
 
 export const SobreMi = () => {
   return (
-    <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-      <Card className="overflow-hidden rounded-3xl border-border/50 bg-card/40">
-        <div className=" w-full bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.7),transparent_55%),linear-gradient(160deg,rgba(140,52,78,0.22),rgba(255,255,255,0.25))]" />
-        <img
-          src="/ecosistema.png"
-          alt="Sobre mi"
-          className="h-full w-full  object-center"
-        />
-      </Card>
-      <Card className="rounded-3xl border-border/50 bg-[rgba(20,8,12,0.9)] p-7 text-[rgba(255,255,255,0.76)] shadow-[0_22px_44px_-18px_rgba(40,10,20,0.22)] sm:p-9">
-        <p className="mb-3 text-xs font-extrabold tracking-[0.24em] text-[rgba(255,255,255,0.56)]">
-          PERFIL
-        </p>
-        <h2 className="font-display mb-4 text-3xl font-bold text-white sm:text-4xl">
-          Desarrollo productos con foco en detalle.
-        </h2>
-        <p className="m-0 max-w-3xl text-sm leading-7 sm:text-base">
-          Soy estudiante de Ingeniería en Informática y desarrollador Full
-          Stack, apasionado por la creación de productos digitales completos.
-          Actualmente estoy construyendo Knews, una marca y ecosistema de
-          aplicaciones centrado en la comunidad de Blackpink y otros artistas,
-          donde cada proyecto forma parte de una visión unificada. Dentro de
-          este ecosistema desarrollo distintas plataformas, incluyendo un portal
-          de noticias, una aplicación de contenido visual inspirada en
-          Pinterest, un reproductor multimedia y servicios orientados al consumo
-          de música y video. Mi objetivo es diseñar experiencias conectadas
-          entre sí mediante arquitecturas escalables, compartiendo
-          funcionalidades, datos y una identidad de producto consistente.
-          Disfruto resolviendo problemas complejos, aprendiendo nuevas
-          tecnologías y transformando ideas en soluciones reales que combinan
-          creatividad, innovación y una sólida base técnica.
-        </p>
-      </Card>
-    </section>
+    <>
+      <SectionHeading index="01" label="SOBRE MÍ">
+        Desarrollo productos
+        <br />
+        <span className="text-[#f4c2d3] italic">con foco en detalle.</span>
+      </SectionHeading>
+
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Reveal>
+          <TiltCard className="flex h-full min-h-[460px] items-center justify-center p-7">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 [background:radial-gradient(500px_300px_at_30%_20%,rgba(244,194,211,0.12),transparent_60%)]"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/ecosistema.png"
+              alt="Diagrama del ecosistema de apps Knews"
+              className="pv-zoom relative max-h-[420px] w-full object-contain"
+            />
+          </TiltCard>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <div className="pv-card flex h-full flex-col gap-5 p-8 sm:p-10">
+            <p className="pv-eyebrow">PERFIL</p>
+            <p className="m-0 text-[17px] leading-[1.75] text-[#e2ccd5]">
+              Soy estudiante de Ingeniería en Informática y desarrollador Full
+              Stack, apasionado por la creación de productos digitales
+              completos. Actualmente estoy construyendo{" "}
+              <strong className="text-[#f4c2d3]">Knews</strong>, una marca y
+              ecosistema de aplicaciones centrado en la comunidad de Blackpink y
+              otros artistas, donde cada proyecto forma parte de una visión
+              unificada.
+            </p>
+            <p className="m-0 text-[15px] leading-[1.75] text-[#c9b0ba]">
+              Dentro de este ecosistema desarrollo distintas plataformas,
+              incluyendo un portal de noticias, una aplicación de contenido
+              visual inspirada en Pinterest, un reproductor multimedia y
+              servicios orientados al consumo de música y video. Mi objetivo es
+              diseñar experiencias conectadas entre sí mediante arquitecturas
+              escalables, compartiendo funcionalidades, datos y una identidad de
+              producto consistente. Disfruto resolviendo problemas complejos,
+              aprendiendo nuevas tecnologías y transformando ideas en soluciones
+              reales que combinan creatividad, innovación y una sólida base
+              técnica.
+            </p>
+            <div className="mt-auto flex flex-wrap gap-2">
+              <span className="pv-tag">Ingeniería en Informática</span>
+              <span className="pv-tag">Full Stack</span>
+              <span className="pv-tag">Product mindset</span>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {apps.map((app, index) => (
+          <Reveal key={app.name} delay={index * 0.06}>
+            <div className="pv-card pv-lift flex items-center gap-3.5 rounded-[20px]! px-5 py-5">
+              <span className="inline-flex size-10 flex-none items-center justify-center rounded-xl border border-[rgba(244,194,211,0.2)] bg-[rgba(244,194,211,0.1)] text-[13px] font-extrabold text-[#f4c2d3]">
+                {app.initials}
+              </span>
+              <div className="min-w-0">
+                <p className="m-0 truncate text-sm font-extrabold text-[#f7e9ee]">
+                  {app.name}
+                </p>
+                <p className="m-0 mt-0.5 text-xs text-[#c4aab4]">{app.kind}</p>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </>
   );
 };

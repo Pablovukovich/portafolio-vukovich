@@ -3,7 +3,7 @@
 import { useSectionNavigation, type SectionKey } from "./section-navigation";
 
 const navItems = [
-  { label: "Sobre Mi", section: "sobreMi" },
+  { label: "Sobre mí", section: "sobreMi" },
   { label: "Skills", section: "skills" },
   { label: "Proyectos", section: "proyectos" },
   { label: "Contacto", section: "contacto" },
@@ -13,33 +13,42 @@ export function SiteNav() {
   const { scrollToSection } = useSectionNavigation();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/70 backdrop-blur">
-      <nav className="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-4 py-4">
+    <header className="sticky top-0 z-50 px-4 py-4 sm:px-6">
+      <nav
+        aria-label="Principal"
+        className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[28px] border border-[rgba(244,194,211,0.14)] bg-[rgba(24,13,18,0.62)] py-2 pr-2.5 pl-3.5 backdrop-blur-xl sm:rounded-full"
+      >
         <button
           type="button"
           onClick={() => scrollToSection("top")}
-          className="flex items-center gap-2 no-underline"
+          className="flex min-h-11 items-center gap-2.5 text-sm font-extrabold text-[#f7e9ee]"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-sm font-semibold shadow-sm">
+          <span className="inline-flex size-[34px] items-center justify-center rounded-full bg-[linear-gradient(140deg,#f4c2d3,#8c344e)] text-xs font-extrabold tracking-[0.04em] text-[#1a0b11]">
             PV
           </span>
-          <span className="hidden text-sm font-semibold tracking-tight sm:inline">
-            Portfolio
-          </span>
+          <span className="hidden sm:inline">Portfolio</span>
         </button>
 
-        <div className="flex items-center gap-4 text-sm font-medium">
+        <div className="flex flex-wrap items-center gap-x-2.5 sm:gap-x-5">
           {navItems.map((item) => (
             <button
               key={item.section}
               type="button"
               onClick={() => scrollToSection(item.section)}
-              className="nav-link"
+              className="pv-nav-link"
             >
               {item.label}
             </button>
           ))}
         </div>
+
+        <button
+          type="button"
+          onClick={() => scrollToSection("contacto")}
+          className="pv-btn pv-btn-primary hidden min-h-11! px-5! text-sm! md:inline-flex"
+        >
+          Hablemos
+        </button>
       </nav>
     </header>
   );

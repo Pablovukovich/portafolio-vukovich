@@ -15,6 +15,7 @@ const fontSans = Manrope({
 const fontDisplay = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {

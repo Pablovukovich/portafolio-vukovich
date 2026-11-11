@@ -1,152 +1,174 @@
 "use client";
 
-import { BookOpenText, ExternalLink, FileText } from "lucide-react";
-import { motion } from "motion/react";
+import { ArrowUpRight, BookOpenText, FileText } from "lucide-react";
 import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Reveal, SectionHeading } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { projects, type Project } from "@/lib/projects";
-import { cn } from "@/lib/utils";
 
 export const Proyectos = () => {
+  const featured = projects.find((project) => project.featured);
+  const rest = projects.filter((project) => project !== featured);
+
   return (
     <>
-      <div className="p-6 text-center text-lg font-light text-muted-foreground">
-        Un conjunto de plataformas integradas que comparten datos,
-        funcionalidades y una misma visión.
+      <SectionHeading
+        index="03"
+        label="PROYECTOS"
+        aside={
+          <p className="m-0 max-w-[380px] text-base leading-relaxed text-[#c9b0ba]">
+            Un conjunto de plataformas integradas que comparten datos,
+            funcionalidades y una misma visión.
+          </p>
+        }
+      >
+        El ecosistema
+        <br />
+        <span className="text-[#f4c2d3] italic">Knews.</span>
+      </SectionHeading>
+
+      {featured ? (
+        <Reveal className="mb-5">
+          <FeaturedCard project={featured} />
+        </Reveal>
+      ) : null}
+
+      <div className="grid gap-5 md:grid-cols-2">
+        {rest.map((project, index) => (
+          <Reveal key={project.slug} delay={(index % 2) * 0.08}>
+            <ProjectCard
+              project={project}
+              number={projects.indexOf(project) + 1}
+            />
+          </Reveal>
+        ))}
       </div>
 
-      <section className="mb-14 grid gap-8 md:grid-cols-2 lg:auto-rows-[17rem]">
-        {projects.map((project, index) => (
-          <motion.div
-            key={project.title}
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{
-              duration: 0.45,
-              delay: index * 0.08,
-              ease: "easeOut",
-            }}
-            whileHover={{ y: -6 }}
-            className={project.featured ? "md:col-span-2" : ""}
-          >
-            <ProjectCard project={project} />
-          </motion.div>
-        ))}
-
-        <motion.div
-          initial={{ opacity: 0, y: 26 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{
-            duration: 0.45,
-            delay: projects.length * 0.08,
-            ease: "easeOut",
-          }}
-          whileHover={{ y: -6 }}
+      <Reveal className="mt-5">
+        <Link
+          href="/proyectos/blog-knews#documentacion"
+          className="pv-card pv-lift flex flex-wrap items-center justify-between gap-5 px-6 py-7 text-[#f7e9ee] sm:px-9"
         >
-          <DocumentationCard />
-        </motion.div>
-      </section>
+          <div className="flex items-center gap-4">
+            <span className="inline-flex size-[52px] items-center justify-center rounded-2xl border border-[rgba(244,194,211,0.22)] bg-[rgba(244,194,211,0.1)] text-[#f4c2d3]">
+              <BookOpenText className="size-[22px]" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="pv-eyebrow">RECURSOS</p>
+              <p className="font-display m-0 mt-1 text-2xl font-extrabold sm:text-[26px]">
+                Documentación de los proyectos
+              </p>
+            </div>
+          </div>
+          <span className="pv-btn pv-btn-ghost">
+            Ver documentación
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </span>
+        </Link>
+      </Reveal>
     </>
   );
 };
 
-function ProjectCard({ project }: { project: Project }) {
+function projectLinks(project: Project) {
   const projectHref = `/proyectos/${project.slug}`;
-  const documentationHref =
-    project.documentationUrl ?? `${projectHref}#documentacion`;
+  return {
+    projectHref,
+    documentationHref: project.documentationUrl ?? `${projectHref}#documentacion`,
+  };
+}
+
+function ProjectActions({ project }: { project: Project }) {
+  const { projectHref, documentationHref } = projectLinks(project);
 
   return (
-    <Card className="relative h-full min-h-72 overflow-hidden rounded-lg border-border/40 bg-[rgba(20,8,12,0.9)] p-0 text-[rgba(255,255,255,0.82)] shadow-[0_26px_52px_-22px_rgba(40,10,20,0.3)] transition-shadow duration-300 hover:shadow-[0_32px_70px_-24px_rgba(40,10,20,0.44)]">
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-42 transition duration-500 group-hover/card:scale-105 group-hover/card:opacity-55"
-        style={{ backgroundImage: `url(${project.image})` }}
-      />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(20,8,12,0.28)_0%,rgba(20,8,12,0.72)_50%,rgba(20,8,12,0.96)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 opacity-80 [background:radial-gradient(circle_at_50%_20%,rgba(240,166,188,0.24),transparent_62%)]" />
-
-      <div className="relative flex h-full flex-col justify-between gap-6 p-6 sm:p-7">
-        <div>
-          <p className="mb-3 text-xs font-extrabold tracking-[0.34em] text-[rgba(255,255,255,0.58)]">
-            PROYECTO
-          </p>
-          <h3 className="text-3xl font-black tracking-normal text-[rgba(240,166,188,0.94)] sm:text-4xl">
-            {project.title}
-          </h3>
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-[rgba(255,255,255,0.78)] sm:text-base">
-            {project.description}
-          </p>
-        </div>
-
-        <div className="space-y-5">
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((technology) => (
-              <span
-                key={technology}
-                className="rounded-full border border-[rgba(240,166,188,0.28)] bg-[rgba(255,255,255,0.08)] px-3 py-1 text-xs font-bold text-[rgba(255,255,255,0.74)] backdrop-blur"
-              >
-                {technology}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href={projectHref}
-              className={buttonVariants({
-                variant: "secondary",
-                className: "rounded-full",
-              })}
-            >
-              <ExternalLink />
-              Ver proyecto
-            </Link>
-            <Link
-              href={documentationHref}
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "rounded-full border-[rgba(240,166,188,0.34)] bg-[rgba(255,255,255,0.08)] text-[rgba(255,255,255,0.86)] hover:bg-[rgba(255,255,255,0.16)] hover:text-white"
-              )}
-            >
-              <FileText />
-              Documentacion
-            </Link>
-          </div>
-        </div>
-      </div>
-    </Card>
+    <div className="flex flex-wrap gap-2">
+      <Link href={projectHref} className="pv-arrow-link">
+        Ver proyecto
+        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+      </Link>
+      <Link href={documentationHref} className="pv-arrow-link">
+        <FileText className="size-3.5" aria-hidden="true" />
+        Documentación
+      </Link>
+    </div>
   );
 }
 
-function DocumentationCard() {
+function TechTags({ technologies }: { technologies: string[] }) {
   return (
-    <Card className="relative flex h-full min-h-84 flex-col justify-between overflow-hidden rounded-3xl border-border/40 bg-[rgba(20,8,12,0.92)] p-6 text-[rgba(255,255,255,0.82)] shadow-[0_26px_52px_-22px_rgba(40,10,20,0.3)] transition-shadow duration-300 hover:shadow-[0_32px_70px_-24px_rgba(40,10,20,0.44)] sm:p-8">
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(240,166,188,0.18),transparent_48%,rgba(255,255,255,0.08))]" />
-      <div className="relative">
-        <p className="mb-3 text-xs font-extrabold tracking-[0.34em] text-[rgba(255,255,255,0.58)]">
-          RECURSOS
-        </p>
-        <div className="flex size-14 items-center justify-center rounded-2xl border border-[rgba(240,166,188,0.3)] bg-[rgba(255,255,255,0.08)]">
-          <BookOpenText className="size-7 text-[rgba(240,166,188,0.94)]" />
-        </div>
-        <h3 className="mt-5 text-3xl font-black tracking-normal text-[rgba(240,166,188,0.94)] sm:text-4xl">
-          Documentacion de los proyectos
-        </h3>
-      </div>
+    <div className="flex flex-wrap gap-1.5">
+      {technologies.map((technology) => (
+        <span key={technology} className="pv-tag">
+          {technology}
+        </span>
+      ))}
+    </div>
+  );
+}
 
-      <Link
-        href="/proyectos/blog-knews#documentacion"
-        className={cn(
-          buttonVariants({ variant: "secondary" }),
-          "relative w-fit rounded-full"
-        )}
-      >
-        <FileText />
-        Ver documentacion
-      </Link>
-    </Card>
+function FeaturedCard({ project }: { project: Project }) {
+  return (
+    <TiltCard as="article" strength={4} className="grid min-h-[420px] lg:grid-cols-2">
+      <div className="relative z-[1] flex flex-col gap-5 p-8 sm:p-11">
+        <div className="flex items-center gap-3">
+          <span className="pv-eyebrow tracking-[0.26em]!">PROYECTO DESTACADO</span>
+          <span className="h-px w-10 bg-[rgba(244,194,211,0.4)]" />
+          <span className="text-[13px] font-extrabold text-[#e47fa3]">01</span>
+        </div>
+        <h3 className="font-display m-0 text-[clamp(40px,5vw,64px)] leading-[0.95] font-black tracking-[-0.02em] text-[#f4c2d3]">
+          {project.title}
+        </h3>
+        <p className="m-0 max-w-[460px] text-base leading-[1.65] text-[#e2ccd5]">
+          {project.description}
+        </p>
+        <TechTags technologies={project.technologies} />
+        <div className="mt-auto">
+          <ProjectActions project={project} />
+        </div>
+      </div>
+      <div className="relative min-h-[300px] overflow-hidden [background:radial-gradient(500px_360px_at_60%_40%,rgba(140,52,78,0.4),transparent_70%)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={project.image}
+          alt={`Vista de ${project.title}`}
+          className="pv-zoom absolute inset-6 h-[calc(100%-48px)] w-[calc(100%-48px)] object-contain"
+        />
+      </div>
+    </TiltCard>
+  );
+}
+
+function ProjectCard({ project, number }: { project: Project; number: number }) {
+  return (
+    <TiltCard as="article" className="flex h-full min-h-[440px] flex-col justify-end">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={project.image}
+        alt={`Vista previa de ${project.title}`}
+        className="pv-zoom absolute inset-0 size-full object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,10,13,0.15)_0%,rgba(18,10,13,0.55)_40%,rgba(18,10,13,0.97)_82%)]"
+      />
+      <span className="absolute top-6 right-7 text-[13px] font-extrabold text-[#f4c2d3]">
+        {String(number).padStart(2, "0")}
+      </span>
+      <div className="relative flex flex-col gap-3.5 p-7 sm:p-8">
+        <span className="pv-eyebrow tracking-[0.26em]!">PROYECTO</span>
+        <h3 className="font-display m-0 text-4xl leading-none font-black text-[#f4c2d3] sm:text-[40px]">
+          {project.title}
+        </h3>
+        <p className="m-0 max-w-[460px] text-[15px] leading-relaxed text-[#e2ccd5]">
+          {project.description}
+        </p>
+        <TechTags technologies={project.technologies} />
+        <div className="mt-1">
+          <ProjectActions project={project} />
+        </div>
+      </div>
+    </TiltCard>
   );
 }

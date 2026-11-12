@@ -18,6 +18,13 @@ export type Project = {
   documentationUrl?: string;
   technologies: string[];
   featured?: boolean;
+  /** Not part of the Knews ecosystem: shown in its own block. */
+  standalone?: boolean;
+  /** Short status line shown on cards (e.g. "En diseño"). */
+  status?: string;
+  /** CSS object-position for the main image (useful for portraits). */
+  imagePosition?: string;
+  gallery?: { src: string; alt: string }[];
   features: ProjectFeature[];
   details: ProjectDetails;
 };
@@ -202,6 +209,49 @@ export const projects: Project[] = [
       backend: ["API routes", "Estructura de datos musical", "Servicios de catalogo"],
       objective:
         "Diseñar una plataforma musical atractiva que permita explorar canciones, artistas y playlists, practicando interfaces interactivas y una arquitectura preparada para contenido dinamico.",
+    },
+  },
+  {
+    slug: "kira",
+    title: "KIRA",
+    description:
+      "Asistente inteligente para el hogar con interfaz de apariencia humana y voz natural: conversa con continuidad, recuerda lo importante y aprende las rutinas de cada persona.",
+    image: "/kira-frontal.webp",
+    imagePosition: "50% 20%",
+    standalone: true,
+    status: "En etapa de diseño",
+    technologies: ["Python", "FastAPI", "PostgreSQL", "pgvector"],
+    gallery: [
+      { src: "/kira-frontal.webp", alt: "Kira, vista frontal" },
+      { src: "/kira-perfil.webp", alt: "Kira, vista de perfil" },
+    ],
+    features: [
+      {
+        title: "Conversación por voz",
+        description:
+          "Reconoce el habla y responde con una voz natural y consistente, con turnos de conversación fluidos y respuestas expresivas.",
+      },
+      {
+        title: "Memoria individual y compartida",
+        description:
+          "Combina una memoria global del hogar (eventos, espacios, rutinas compartidas) con una memoria privada por persona, sin mezclar información entre integrantes.",
+      },
+      {
+        title: "Aprendizaje gradual",
+        description:
+          "Detecta patrones y adapta sus sugerencias con el tiempo, sin guardar una inferencia como si fuera un hecho confirmado.",
+      },
+      {
+        title: "Privacidad y control",
+        description:
+          "Cada persona puede consultar, corregir y eliminar sus recuerdos, con límites claros sobre qué se comparte y qué es privado.",
+      },
+    ],
+    details: {
+      frontend: ["Avatar en pantalla", "Aplicación web", "Interfaz de voz (STT + TTS)"],
+      backend: ["Python + FastAPI", "PostgreSQL + pgvector", "Obsidian (Markdown)", "Redis (opcional)"],
+      objective:
+        "Diseñar un agente de IA para el hogar con identidad propia, que acompañe la vida cotidiana y recuerde con criterio. La memoria combina notas Markdown en Obsidian (perfiles, experiencias, relaciones), datos estructurados en PostgreSQL, búsqueda semántica con pgvector y contexto de sesión temporal. El proyecto está en etapa conceptual: las tecnologías indicadas son candidatas y se evaluarán más adelante, empezando con un modelo de IA existente en lugar de entrenar uno propio.",
     },
   },
 ];

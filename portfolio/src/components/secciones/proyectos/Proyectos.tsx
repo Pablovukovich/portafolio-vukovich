@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, BookOpenText, FileText } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { Reveal, SectionHeading } from "@/components/ui/reveal";
@@ -9,7 +10,10 @@ import { projects, type Project } from "@/lib/projects";
 
 export const Proyectos = () => {
   const featured = projects.find((project) => project.featured);
-  const rest = projects.filter((project) => project !== featured);
+  const rest = projects.filter(
+    (project) => project !== featured && !project.standalone,
+  );
+  const standalone = projects.filter((project) => project.standalone);
 
   return (
     <>
@@ -44,6 +48,21 @@ export const Proyectos = () => {
           </Reveal>
         ))}
       </div>
+
+      {standalone.map((project) => (
+        <div key={project.slug} className="mt-16">
+          <Reveal className="mb-6 flex items-center gap-3">
+            <span className="pv-eyebrow">MÁS ALLÁ DE KNEWS</span>
+            <span className="h-px w-10 bg-[rgba(244,194,211,0.4)]" />
+          </Reveal>
+          <Reveal>
+            <StandaloneCard
+              project={project}
+              number={projects.indexOf(project) + 1}
+            />
+          </Reveal>
+        </div>
+      ))}
 
       <Reveal className="mt-5">
         <Link
@@ -135,6 +154,61 @@ function FeaturedCard({ project }: { project: Project }) {
           alt={`Vista de ${project.title}`}
           className="pv-zoom absolute inset-6 h-[calc(100%-48px)] w-[calc(100%-48px)] object-contain"
         />
+      </div>
+    </TiltCard>
+  );
+}
+
+function StandaloneCard({ project, number }: { project: Project; number: number }) {
+  const gallery = project.gallery ?? [];
+
+  return (
+    <TiltCard as="article" strength={4} className="grid lg:grid-cols-[1fr_1.05fr]">
+      <div className="relative z-[1] flex flex-col gap-5 p-8 sm:p-11">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="pv-eyebrow tracking-[0.26em]!">PROYECTO</span>
+          <span className="h-px w-10 bg-[rgba(244,194,211,0.4)]" />
+          <span className="text-[13px] font-extrabold text-[#e47fa3]">
+            {String(number).padStart(2, "0")}
+          </span>
+          {project.status ? (
+            <span className="pv-tag ml-auto gap-2">
+              <span className="pv-glow size-1.5 rounded-full bg-[#f4c2d3]" />
+              {project.status}
+            </span>
+          ) : null}
+        </div>
+        <h3 className="font-display m-0 text-[clamp(56px,7vw,96px)] leading-[0.9] font-black tracking-[-0.03em]">
+          <span className="pv-shimmer">{project.title}</span>
+        </h3>
+        <p className="m-0 max-w-[460px] text-base leading-[1.65] text-[#e2ccd5]">
+          {project.description}
+        </p>
+        <TechTags technologies={project.technologies} />
+        <div className="mt-auto pt-2">
+          <ProjectActions project={project} />
+        </div>
+      </div>
+
+      <div className="relative grid min-h-[360px] grid-cols-2 gap-3 p-4 [background:radial-gradient(500px_360px_at_60%_40%,rgba(140,52,78,0.4),transparent_70%)] sm:p-6">
+        {gallery.map((photo) => (
+          <div
+            key={photo.src}
+            className="relative min-h-[320px] overflow-hidden rounded-[20px] border border-[rgba(244,194,211,0.16)]"
+          >
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(min-width: 1024px) 25vw, 45vw"
+              className="pv-zoom object-cover object-top"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(18,10,13,0.55)_100%)]"
+            />
+          </div>
+        ))}
       </div>
     </TiltCard>
   );

@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ExternalLink,
   FileText,
+  Images,
   Layers,
   Rocket,
   Server,
@@ -79,6 +80,7 @@ function ProjectVisual({ project }: { project: Project }) {
         fill
         priority
         sizes="(min-width: 768px) 45vw, 100vw"
+        style={{ objectPosition: project.imagePosition }}
         className="object-cover opacity-70 transition duration-700 hover:scale-[1.03] hover:blur-[1px]"
       />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,8,12,0.2)_0%,rgba(20,8,12,0.62)_58%,rgba(20,8,12,0.94)_100%)]" />
@@ -126,6 +128,32 @@ function ProjectContent({ project }: { project: Project }) {
       <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
         {project.description}
       </p>
+
+      {project.gallery?.length ? (
+        <>
+          <SectionTitle
+            className="mt-8"
+            icon={<Images className="size-5" />}
+            title="Galería"
+          />
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            {project.gallery.map((photo) => (
+              <div
+                key={photo.src}
+                className="relative aspect-[3/4] overflow-hidden rounded-lg border border-border/60"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(min-width: 768px) 25vw, 45vw"
+                  className="object-cover object-top"
+                />
+              </div>
+            ))}
+          </div>
+        </>
+      ) : null}
 
       <SectionTitle
         className="mt-8"

@@ -12,6 +12,8 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
+import { scrollBehavior } from "@/lib/motion";
+
 export type SectionKey = "top" | "sobreMi" | "skills" | "proyectos" | "contacto";
 
 type SectionNavigationContextValue = {
@@ -52,7 +54,7 @@ export function SectionNavigationProvider({ children }: PropsWithChildren) {
       const target = getSectionNode(section);
 
       if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         return;
       }
 
@@ -97,7 +99,7 @@ export function SectionNavigationProvider({ children }: PropsWithChildren) {
       const target = getSectionNode(pendingSection);
 
       if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         setPendingSection(null);
       }
     }, 80);

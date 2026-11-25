@@ -5,6 +5,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { MotionProvider } from "@/components/motion-provider";
 import { SectionNavigationProvider } from "@/components/section-navigation";
 
 const fontSans = Manrope({
@@ -50,11 +51,13 @@ export default function RootLayout({
       className={`${fontSans.variable} ${fontDisplay.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SectionNavigationProvider>
-          <SiteNav />
-          {children}
-          <SiteFooter />
-        </SectionNavigationProvider>
+        <MotionProvider>
+          <SectionNavigationProvider>
+            <SiteNav />
+            {children}
+            <SiteFooter />
+          </SectionNavigationProvider>
+        </MotionProvider>
       </body>
     </html>
   );

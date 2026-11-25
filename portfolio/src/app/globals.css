@@ -154,13 +154,22 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Page gradient on a fixed layer behind the content. Same look as
+     `background-attachment: fixed`, without repainting it on every scroll
+     frame. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-image: linear-gradient(
       180deg,
       oklch(0.86 0.07 356) 0%,
       oklch(0.95 0.02 356) 52%,
       oklch(0.98 0.01 356) 100%
     );
-    background-attachment: fixed;
   }
   html {
     @apply font-sans;
@@ -180,7 +189,7 @@
   }
 }
 
-.dark body {
+.dark body::before {
   background-image: linear-gradient(
     180deg,
     oklch(0.22 0.05 350) 0%,
@@ -207,9 +216,10 @@
   from { transform: rotateX(62deg) rotateY(18deg) rotateZ(360deg); }
   to { transform: rotateX(62deg) rotateY(18deg) rotateZ(0deg); }
 }
+/* The grid is moved with transform (compositor only) by exactly one cell. */
 @keyframes pvGrid {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 0 72px, 0 0; }
+  from { transform: translateY(0); }
+  to { transform: translateY(72px); }
 }
 @keyframes pvMarquee {
   from { transform: translateX(0); }
@@ -247,6 +257,7 @@
     linear-gradient(90deg, rgba(244, 194, 211, 0.16) 1px, transparent 1px);
   background-size: 72px 72px, 72px 72px;
   animation: pvGrid 3.5s linear infinite;
+  will-change: transform;
 }
 .pv-float { animation: pvFloat 7s ease-in-out infinite; }
 .pv-ring-a { animation: pvSpinA 18s linear infinite; }
@@ -473,6 +484,10 @@ a.pv-chip:active, button.pv-chip:active { transform: scale(0.97); }
 .pv-nav-link:focus-visible { color: var(--pv-rose-50); border-radius: 6px; }
 .pv-nav-link:focus-visible::after { transform: scaleX(1); }
 .pv-nav-link:active { color: var(--pv-rose-200); }
+
+/* Added by components that watch their own visibility (hero, marquee):
+   loops stop while the element is off screen. */
+.pv-paused, .pv-paused * { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .pv-shimmer, .pv-floor, .pv-float, .pv-ring-a, .pv-ring-b, .pv-glow,

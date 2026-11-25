@@ -3,14 +3,16 @@
 import { ArrowUpRight, CodeXml, Download, Link2 } from "lucide-react";
 import {
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react";
-import type { PointerEvent } from "react";
+import { useRef, type PointerEvent } from "react";
 
 import { useSectionNavigation } from "@/components/section-navigation";
+import { cn } from "@/lib/utils";
 
 const rise = {
   hidden: { opacity: 0, y: 32 },
@@ -20,6 +22,11 @@ const rise = {
 export default function Header() {
   const { scrollToSection } = useSectionNavigation();
   const reduceMotion = useReducedMotion();
+
+  // The hero's CSS loops (rings, orbits, grid, glow, shimmer) pause while the
+  // hero is off screen. `initial: true` avoids starting paused on first render.
+  const heroRef = useRef<HTMLElement>(null);
+  const heroInView = useInView(heroRef, { margin: "120px", initial: true });
 
   // Pointer position across the hero (-0.5..0.5) drives the 3D stage.
   const px = useMotionValue(0);
@@ -42,16 +49,24 @@ export default function Header() {
 
   return (
     <section
+      ref={heroRef}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className="relative px-4 pt-6 pb-20 sm:px-6 sm:pt-12"
+      className={cn(
+        "relative px-4 pt-6 pb-20 sm:px-6 sm:pt-12",
+        !heroInView && "pv-paused",
+      )}
     >
-      {/* 3D grid floor */}
+      {/* 3D grid floor: the outer plane is tilted, the inner grid slides one
+          cell (72px) with a transform. It starts one cell higher so the
+          plane stays covered while it moves. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] overflow-hidden [mask-image:linear-gradient(to_top,#000_10%,transparent_85%)] [perspective:600px]"
       >
-        <div className="pv-floor absolute -inset-x-1/2 -bottom-[40%] h-[160%] origin-bottom [transform:rotateX(68deg)]" />
+        <div className="absolute -inset-x-1/2 -bottom-[40%] h-[160%] origin-bottom overflow-hidden [transform:rotateX(68deg)]">
+          <div className="pv-floor absolute inset-x-0 -top-[72px] bottom-0" />
+        </div>
       </div>
 
       <div className="relative mx-auto grid min-h-[620px] w-full max-w-6xl items-center gap-10 lg:grid-cols-2">

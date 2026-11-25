@@ -42,7 +42,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} | Portfolio`,
+    title: project.title,
     description: project.description,
   };
 }

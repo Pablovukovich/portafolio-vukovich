@@ -18,9 +18,24 @@ const fontDisplay = Fraunces({
   style: ["normal", "italic"],
 });
 
+const siteUrl = "https://pablovukovich-portafolio.netlify.app";
+const siteDescription =
+  "Portfolio de Pablo Vukovich, desarrollador Full Stack. Productos digitales con foco en el detalle y el ecosistema de aplicaciones Knews.";
+
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Portfolio personal",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Pablo Vukovich · Full Stack Developer",
+    template: "%s · Pablo Vukovich",
+  },
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Pablo Vukovich",
+    title: "Pablo Vukovich · Full Stack Developer",
+    description: siteDescription,
+    locale: "es_AR",
+  },
 };
 
 export default function RootLayout({
@@ -30,7 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="es"
       suppressHydrationWarning
       className={`${fontSans.variable} ${fontDisplay.variable} dark h-full antialiased`}
     >

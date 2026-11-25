@@ -171,6 +171,13 @@
       scroll-behavior: auto;
     }
   }
+  /* Keyboard focus ring for every link, button and focusable element.
+     Zero specificity so a component can still override it
+     (.pv-field draws its own focus style instead). */
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--pv-rose-200);
+    outline-offset: 3px;
+  }
 }
 
 .dark body {
@@ -263,10 +270,6 @@
   transform-style: preserve-3d;
   transition: border-color 0.5s ease, box-shadow 0.5s ease;
 }
-.pv-tilt:hover {
-  border-color: rgba(244, 194, 211, 0.38);
-  box-shadow: 0 40px 80px -30px rgba(228, 127, 163, 0.45);
-}
 .pv-tilt .pv-spot {
   pointer-events: none;
   position: absolute;
@@ -276,22 +279,35 @@
   transition: opacity 0.4s ease;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 194, 211, 0.16), transparent 45%);
 }
-.pv-tilt:hover .pv-spot { opacity: 1; }
 .pv-tilt .pv-zoom {
   transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), filter 1s ease;
   filter: saturate(0.85);
 }
-.pv-tilt:hover .pv-zoom {
-  transform: scale(1.08);
-  filter: saturate(1.1);
+/* Hover effects only for devices that can really hover (not touch). */
+@media (hover: hover) {
+  .pv-tilt:hover {
+    border-color: rgba(244, 194, 211, 0.38);
+    box-shadow: 0 40px 80px -30px rgba(228, 127, 163, 0.45);
+  }
+  .pv-tilt:hover .pv-spot { opacity: 1; }
+  .pv-tilt:hover .pv-zoom {
+    transform: scale(1.08);
+    filter: saturate(1.1);
+  }
 }
 
 .pv-lift {
   transition: transform 0.35s ease, border-color 0.35s ease;
 }
-.pv-lift:hover {
-  transform: translateY(-6px);
-  border-color: rgba(244, 194, 211, 0.34);
+@media (hover: hover) {
+  .pv-lift:hover {
+    transform: translateY(-6px);
+    border-color: rgba(244, 194, 211, 0.34);
+  }
+}
+/* Pressed feedback only when the element is a real link or button. */
+.pv-lift:is(a, button):active {
+  transform: translateY(-2px) scale(0.99);
 }
 
 .pv-btn {
@@ -309,26 +325,30 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 .pv-btn svg { transition: transform 0.25s ease; }
-.pv-btn:hover svg { transform: translate(3px, -3px); }
 .pv-btn:disabled { opacity: 0.6; cursor: progress; }
 .pv-btn-primary {
   background: var(--pv-rose-200);
   color: var(--pv-on-rose);
   box-shadow: 0 10px 30px -10px rgba(244, 194, 211, 0.55);
 }
-.pv-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 40px -12px rgba(244, 194, 211, 0.75);
-}
 .pv-btn-ghost {
   background: rgba(255, 255, 255, 0.03);
   color: var(--pv-rose-50);
   border-color: rgba(244, 194, 211, 0.22);
 }
-.pv-btn-ghost:hover {
-  background: rgba(244, 194, 211, 0.1);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .pv-btn:not(:disabled):hover svg { transform: translate(3px, -3px); }
+  .pv-btn-primary:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -12px rgba(244, 194, 211, 0.75);
+  }
+  .pv-btn-ghost:not(:disabled):hover {
+    background: rgba(244, 194, 211, 0.1);
+    transform: translateY(-2px);
+  }
 }
+/* Declared after the hover rules so pressing wins over hovering. */
+.pv-btn:not(:disabled):active { transform: scale(0.98); }
 
 .pv-chip {
   display: inline-flex;
@@ -344,12 +364,15 @@
   font-weight: 600;
   transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
 }
-.pv-chip:hover {
-  background: rgba(244, 194, 211, 0.16);
-  border-color: rgba(244, 194, 211, 0.4);
-  color: #fff;
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .pv-chip:hover {
+    background: rgba(244, 194, 211, 0.16);
+    border-color: rgba(244, 194, 211, 0.4);
+    color: #fff;
+    transform: translateY(-2px);
+  }
 }
+a.pv-chip:active, button.pv-chip:active { transform: scale(0.97); }
 
 .pv-tag {
   display: inline-flex;
@@ -379,13 +402,16 @@
   color: var(--pv-rose-50);
   font-size: 13px;
   font-weight: 700;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
 }
-.pv-arrow-link:hover {
-  background: var(--pv-rose-200);
-  border-color: var(--pv-rose-200);
-  color: var(--pv-on-rose);
+@media (hover: hover) {
+  .pv-arrow-link:hover {
+    background: var(--pv-rose-200);
+    border-color: var(--pv-rose-200);
+    color: var(--pv-on-rose);
+  }
 }
+.pv-arrow-link:active { transform: scale(0.97); }
 
 .pv-eyebrow {
   margin: 0;
@@ -439,14 +465,21 @@
   transform-origin: left;
   transition: transform 0.25s ease;
 }
-.pv-nav-link:hover { color: var(--pv-rose-50); }
-.pv-nav-link:hover::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .pv-nav-link:hover { color: var(--pv-rose-50); }
+  .pv-nav-link:hover::after { transform: scaleX(1); }
+}
+/* Keyboard focus shows the same underline as hover. */
+.pv-nav-link:focus-visible { color: var(--pv-rose-50); border-radius: 6px; }
+.pv-nav-link:focus-visible::after { transform: scaleX(1); }
+.pv-nav-link:active { color: var(--pv-rose-200); }
 
 @media (prefers-reduced-motion: reduce) {
   .pv-shimmer, .pv-floor, .pv-float, .pv-ring-a, .pv-ring-b, .pv-glow,
   .pv-orbit, .pv-orbit-rev, .pv-marquee, .pv-scroll-dot {
     animation: none !important;
   }
-  .pv-tilt .pv-zoom, .pv-lift, .pv-btn { transition: none !important; }
+  .pv-tilt .pv-zoom, .pv-lift, .pv-btn, .pv-btn svg, .pv-chip,
+  .pv-arrow-link, .pv-nav-link::after { transition: none !important; }
 }
 }

@@ -152,59 +152,6 @@
   font-family: var(--font-display);
 }
 
-.nav-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  color: color-mix(in oklab, var(--foreground) 72%, transparent);
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -8px;
-  width: 100%;
-  height: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: linear-gradient(90deg, var(--primary), color-mix(in oklab, var(--primary) 45%, white));
-  transition: transform 170ms ease;
-}
-
-.nav-link:hover {
-  color: var(--foreground);
-}
-
-.nav-link:hover::after {
-  transform: scaleX(1);
-}
-
-@keyframes logoAnim {
-  0% {
-    opacity: 0;
-    transform: translateY(40px) scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-logo {
-  animation: logoAnim 1s ease forwards, float 4s ease-in-out infinite;
-}
-
 /* ───────────── Redesign: motion + 3D ───────────── */
 
 @keyframes pvFloat {

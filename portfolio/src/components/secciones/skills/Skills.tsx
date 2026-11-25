@@ -6,11 +6,11 @@ import { TiltCard } from "@/components/ui/tilt-card";
 const groups = [
   {
     title: "Frontend",
-    items: ["HTML", "CSS", "JavaScript", "React", "Tailwind", "Next.js", "TypeScript", "Java"],
+    items: ["HTML", "CSS", "JavaScript", "React", "Tailwind", "Next.js", "TypeScript"],
   },
   {
     title: "Backend",
-    items: ["Node.js", "Express", "MongoDB", "Postgres", "Spring Boot"],
+    items: ["Node.js", "Express", "MongoDB", "Postgres", "Java", "Spring Boot"],
   },
   {
     title: "Diseño y herramientas",

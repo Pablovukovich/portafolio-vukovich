@@ -34,35 +34,35 @@ export const projects: Project[] = [
     slug: "panel-knews",
     title: "PANEL KNEWS",
     description:
-      "Panel de administracion para centralizar la gestion de todas las aplicaciones de Knews, con accesos, metricas y control operativo desde un mismo lugar.",
+      "Panel de administración para centralizar la gestión de todas las aplicaciones de Knews, con accesos, métricas y control operativo desde un mismo lugar.",
     image: "/ecosistema.png",
     technologies: ["Next.js", "TypeScript", "Dashboard", "APIs"],
     featured: true,
     features: [
       {
-        title: "Administracion centralizada",
+        title: "Administración centralizada",
         description:
-          "Reune las aplicaciones de Knews en un unico panel para acceder, revisar y gestionar cada producto sin cambiar de entorno.",
+          "Reúne las aplicaciones de Knews en un único panel para acceder, revisar y gestionar cada producto sin cambiar de entorno.",
       },
       {
         title: "Vista del ecosistema",
         description:
-          "Muestra el estado general de las plataformas, accesos principales y datos clave para entender rapidamente que ocurre en cada app.",
+          "Muestra el estado general de las plataformas, accesos principales y datos clave para entender rápidamente qué ocurre en cada app.",
       },
       {
-        title: "Gestion de contenidos",
+        title: "Gestión de contenidos",
         description:
           "Permite administrar publicaciones, recursos y configuraciones asociadas a las aplicaciones conectadas.",
       },
       {
         title: "Control operativo",
         description:
-          "Esta pensado para facilitar tareas internas, seguimiento de actividad y organizacion del trabajo diario dentro del ecosistema Knews.",
+          "Está pensado para facilitar tareas internas, seguimiento de actividad y organización del trabajo diario dentro del ecosistema Knews.",
       },
     ],
     details: {
       frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      backend: ["API routes", "Servicios internos", "Gestion de datos"],
+      backend: ["API routes", "Servicios internos", "Gestión de datos"],
       objective:
         "Construir un panel administrativo que funcione como centro de control para todas las aplicaciones de Knews, ordenando accesos, datos y tareas operativas en una experiencia clara y eficiente.",
     },
@@ -71,96 +71,96 @@ export const projects: Project[] = [
     slug: "blog-knews",
     title: "BLOG KNEWS",
     description:
-      "Blog de noticias orientado a novedades de musica y cultura pop, con contenido organizado, lectura clara y acceso rapido a publicaciones destacadas.",
+      "Blog de noticias orientado a novedades de música y cultura pop, con contenido organizado, lectura clara y acceso rápido a publicaciones destacadas.",
     image: "/blog-mock.jpg",
     technologies: ["Next.js", "Tailwind", "shadcn/ui", "Postgres"],
     features: [
       {
         title: "Secciones de noticias",
         description:
-          "La app organiza el contenido por categorias para separar lanzamientos, giras, entrevistas, colaboraciones y novedades relevantes.",
+          "La app organiza el contenido por categorías para separar lanzamientos, giras, entrevistas, colaboraciones y novedades relevantes.",
       },
       {
-        title: "Comentarios e interaccion",
+        title: "Comentarios e interacción",
         description:
-          "Cada articulo esta pensado para recibir comentarios y generar conversacion alrededor de las publicaciones.",
+          "Cada artículo está pensado para recibir comentarios y generar conversación alrededor de las publicaciones.",
       },
       {
-        title: "Busqueda y filtrado",
+        title: "Búsqueda y filtrado",
         description:
-          "Incluye una experiencia de busqueda para encontrar noticias por tema, categoria o contenido destacado.",
+          "Incluye una experiencia de búsqueda para encontrar noticias por tema, categoría o contenido destacado.",
       },
       {
-        title: "Articulos multimedia",
+        title: "Artículos multimedia",
         description:
-          "Las publicaciones combinan texto, imagenes y recursos visuales para reforzar la lectura y hacer el contenido mas atractivo.",
+          "Las publicaciones combinan texto, imágenes y recursos visuales para reforzar la lectura y hacer el contenido más atractivo.",
       },
     ],
     details: {
       frontend: ["Next.js", "React", "Tailwind CSS", "shadcn/ui"],
       backend: ["Postgres", "API routes", "Modelo relacional de datos"],
       objective:
-        "Construir una plataforma editorial ordenada y visualmente atractiva, capaz de mostrar noticias, agrupar contenido por intereses y practicar un flujo full stack de publicacion, busqueda e interaccion.",
+        "Construir una plataforma editorial ordenada y visualmente atractiva, capaz de mostrar noticias, agrupar contenido por intereses y practicar un flujo full stack de publicación, búsqueda e interacción.",
     },
   },
   {
     slug: "k-play",
     title: "K-PLAY",
     description:
-      "Plataforma de streaming con catalogo de peliculas, detalle de titulos, favoritos y recomendaciones personalizadas.",
+      "Plataforma de streaming con catálogo de películas, detalle de títulos, favoritos y recomendaciones personalizadas.",
     image: "/k-play.jpg",
     technologies: ["React", "TypeScript", "Node.js", "MongoDB"],
     features: [
       {
-        title: "Catalogo de contenido",
+        title: "Catálogo de contenido",
         description:
-          "Presenta peliculas y series en una grilla navegable, con informacion visual para reconocer rapido cada titulo.",
+          "Presenta películas y series en una grilla navegable, con información visual para reconocer rápido cada título.",
       },
       {
-        title: "Detalle de cada titulo",
+        title: "Detalle de cada título",
         description:
-          "Cada contenido puede tener una vista propia con sinopsis, datos principales, genero y acciones de usuario.",
+          "Cada contenido puede tener una vista propia con sinopsis, datos principales, género y acciones de usuario.",
       },
       {
         title: "Favoritos",
         description:
-          "Permite guardar titulos para construir una lista personal y volver a ellos sin tener que buscarlos otra vez.",
+          "Permite guardar títulos para construir una lista personal y volver a ellos sin tener que buscarlos otra vez.",
       },
       {
         title: "Recomendaciones",
         description:
-          "La experiencia contempla sugerencias relacionadas para mantener la navegacion fluida dentro del catalogo.",
+          "La experiencia contempla sugerencias relacionadas para mantener la navegación fluida dentro del catálogo.",
       },
     ],
     details: {
       frontend: ["React", "TypeScript", "Tailwind CSS"],
       backend: ["Node.js", "Express", "MongoDB"],
       objective:
-        "Desarrollar una experiencia tipo streaming que combine exploracion de catalogo, gestion de preferencias y arquitectura full stack escalable para manejar usuarios, titulos y listas personalizadas.",
+        "Desarrollar una experiencia tipo streaming que combine exploración de catálogo, gestión de preferencias y arquitectura full stack escalable para manejar usuarios, títulos y listas personalizadas.",
     },
   },
   {
     slug: "pinkterest",
     title: "PINKTEREST",
     description:
-      "Red social de imagenes con feed personalizado, tableros, busqueda por temas y seguimiento entre usuarios.",
+      "Red social de imágenes con feed personalizado, tableros, búsqueda por temas y seguimiento entre usuarios.",
     image: "/pinkterest-mock.jpg",
     technologies: ["Next.js", "Stripe", "Tailwind", "Prisma"],
     features: [
       {
         title: "Feed visual",
         description:
-          "La pantalla principal prioriza imagenes y publicaciones guardables, pensadas para descubrir contenido de manera rapida.",
+          "La pantalla principal prioriza imágenes y publicaciones guardables, pensadas para descubrir contenido de manera rápida.",
       },
       {
         title: "Tableros y colecciones",
         description:
-          "Los usuarios pueden organizar imagenes por intereses, proyectos o referencias personales.",
+          "Los usuarios pueden organizar imágenes por intereses, proyectos o referencias personales.",
       },
       {
-        title: "Busqueda tematica",
+        title: "Búsqueda temática",
         description:
-          "La app esta pensada para encontrar publicaciones por palabras clave, etiquetas o estilos visuales.",
+          "La app está pensada para encontrar publicaciones por palabras clave, etiquetas o estilos visuales.",
       },
       {
         title: "Perfiles y seguimiento",
@@ -172,43 +172,43 @@ export const projects: Project[] = [
       frontend: ["Next.js", "React", "Tailwind CSS"],
       backend: ["Prisma", "Base de datos relacional", "Stripe"],
       objective:
-        "Crear una red visual donde la inspiracion pueda descubrirse, guardarse y organizarse, integrando autenticacion, colecciones y una base preparada para funciones sociales y monetizacion.",
+        "Crear una red visual donde la inspiración pueda descubrirse, guardarse y organizarse, integrando autenticación, colecciones y una base preparada para funciones sociales y monetización.",
     },
   },
   {
     slug: "k-music",
     title: "K-MUSIC",
     description:
-      "Plataforma musical con catalogo de canciones, detalle de artistas, playlists y recomendaciones personalizadas.",
+      "Plataforma musical con catálogo de canciones, detalle de artistas, playlists y recomendaciones personalizadas.",
     image: "/k-music.jpg",
     technologies: ["Next.js", "Motion", "Lucide", "Tailwind"],
     features: [
       {
-        title: "Catalogo musical",
+        title: "Catálogo musical",
         description:
-          "Agrupa canciones, artistas y lanzamientos para que la navegacion sea directa y centrada en el contenido.",
+          "Agrupa canciones, artistas y lanzamientos para que la navegación sea directa y centrada en el contenido.",
       },
       {
         title: "Detalle de artistas",
         description:
-          "Cada artista puede tener una vista con informacion, canciones asociadas y contenido destacado.",
+          "Cada artista puede tener una vista con información, canciones asociadas y contenido destacado.",
       },
       {
         title: "Playlists",
         description:
-          "La estructura permite crear listas tematicas y destacar selecciones musicales segun el estado o preferencia del usuario.",
+          "La estructura permite crear listas temáticas y destacar selecciones musicales según el estado o preferencia del usuario.",
       },
       {
         title: "Interfaz animada",
         description:
-          "Usa transiciones y microinteracciones para reforzar una experiencia de escucha moderna y dinamica.",
+          "Usa transiciones y microinteracciones para reforzar una experiencia de escucha moderna y dinámica.",
       },
     ],
     details: {
       frontend: ["Next.js", "React", "Tailwind CSS", "Motion", "Lucide"],
-      backend: ["API routes", "Estructura de datos musical", "Servicios de catalogo"],
+      backend: ["API routes", "Estructura de datos musical", "Servicios de catálogo"],
       objective:
-        "Diseñar una plataforma musical atractiva que permita explorar canciones, artistas y playlists, practicando interfaces interactivas y una arquitectura preparada para contenido dinamico.",
+        "Diseñar una plataforma musical atractiva que permita explorar canciones, artistas y playlists, practicando interfaces interactivas y una arquitectura preparada para contenido dinámico.",
     },
   },
   {

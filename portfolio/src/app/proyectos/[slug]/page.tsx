@@ -104,7 +104,7 @@ function ProjectVisual({ project }: { project: Project }) {
             )}
           >
             <FileText />
-            Documentacion
+            Documentación
           </Link>
         </div>
       </div>
@@ -192,7 +192,7 @@ function ProjectContent({ project }: { project: Project }) {
       <SectionTitle
         className="mt-8"
         icon={<Rocket className="size-5" />}
-        title="Documentacion"
+        title="Documentación"
       />
       <div id="documentacion" className="scroll-mt-24">
         <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">

@@ -41,6 +41,18 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-pv-rose-50: var(--pv-rose-50);
+  --color-pv-rose-200: var(--pv-rose-200);
+  --color-pv-rose-400: var(--pv-rose-400);
+  --color-pv-wine: var(--pv-wine);
+  --color-pv-ink: var(--pv-ink);
+  --color-pv-text: var(--pv-text);
+  --color-pv-text-lead: var(--pv-text-lead);
+  --color-pv-text-muted: var(--pv-text-muted);
+  --color-pv-text-subtle: var(--pv-text-subtle);
+  --color-pv-text-soft: var(--pv-text-soft);
+  --color-pv-eyebrow: var(--pv-eyebrow);
+  --color-pv-on-rose: var(--pv-on-rose);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,6 +60,23 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Portfolio palette (pv-*). Same values the components used inline;
+   exposed as utilities through @theme above (text-pv-rose-200, etc.). */
+:root {
+  --pv-rose-50: #f7e9ee;
+  --pv-rose-200: #f4c2d3;
+  --pv-rose-400: #e47fa3;
+  --pv-wine: #8c344e;
+  --pv-ink: #1a0b11;
+  --pv-on-rose: #2a0f19;
+  --pv-text: #e2ccd5;
+  --pv-text-lead: #d9c2cb;
+  --pv-text-muted: #c9b0ba;
+  --pv-text-subtle: #c4aab4;
+  --pv-text-soft: #ead5dd;
+  --pv-eyebrow: #d9b3c1;
 }
 
 :root {
@@ -193,7 +222,7 @@
 /* In a layer so Tailwind utilities (hidden, md:inline-flex, …) can override these. */
 @layer components {
 .pv-shimmer {
-  background: linear-gradient(100deg, #f7e9ee 0%, #f7e9ee 35%, #f4c2d3 45%, #e47fa3 50%, #f4c2d3 55%, #f7e9ee 65%, #f7e9ee 100%);
+  background: linear-gradient(100deg, var(--pv-rose-50) 0%, var(--pv-rose-50) 35%, var(--pv-rose-200) 45%, var(--pv-rose-400) 50%, var(--pv-rose-200) 55%, var(--pv-rose-50) 65%, var(--pv-rose-50) 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -278,8 +307,8 @@
 .pv-btn:hover svg { transform: translate(3px, -3px); }
 .pv-btn:disabled { opacity: 0.6; cursor: progress; }
 .pv-btn-primary {
-  background: #f4c2d3;
-  color: #2a0f19;
+  background: var(--pv-rose-200);
+  color: var(--pv-on-rose);
   box-shadow: 0 10px 30px -10px rgba(244, 194, 211, 0.55);
 }
 .pv-btn-primary:hover {
@@ -288,7 +317,7 @@
 }
 .pv-btn-ghost {
   background: rgba(255, 255, 255, 0.03);
-  color: #f7e9ee;
+  color: var(--pv-rose-50);
   border-color: rgba(244, 194, 211, 0.22);
 }
 .pv-btn-ghost:hover {
@@ -305,7 +334,7 @@
   border-radius: 999px;
   border: 1px solid rgba(244, 194, 211, 0.16);
   background: rgba(244, 194, 211, 0.06);
-  color: #ead5dd;
+  color: var(--pv-text-soft);
   font-size: 13px;
   font-weight: 600;
   transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
@@ -325,7 +354,7 @@
   border-radius: 999px;
   border: 1px solid rgba(244, 194, 211, 0.18);
   background: rgba(18, 10, 13, 0.55);
-  color: #ead5dd;
+  color: var(--pv-text-soft);
   font-size: 12px;
   font-weight: 700;
   backdrop-filter: blur(6px);
@@ -342,15 +371,15 @@
   border-radius: 999px;
   border: 1px solid rgba(244, 194, 211, 0.2);
   background: rgba(18, 10, 13, 0.5);
-  color: #f7e9ee;
+  color: var(--pv-rose-50);
   font-size: 13px;
   font-weight: 700;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 .pv-arrow-link:hover {
-  background: #f4c2d3;
-  border-color: #f4c2d3;
-  color: #2a0f19;
+  background: var(--pv-rose-200);
+  border-color: var(--pv-rose-200);
+  color: var(--pv-on-rose);
 }
 
 .pv-eyebrow {
@@ -358,7 +387,7 @@
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.3em;
-  color: #d9b3c1;
+  color: var(--pv-eyebrow);
 }
 
 .pv-field {
@@ -368,14 +397,14 @@
   border-radius: 16px;
   border: 1px solid rgba(244, 194, 211, 0.18);
   background: rgba(18, 10, 13, 0.6);
-  color: #f7e9ee;
+  color: var(--pv-rose-50);
   font: inherit;
   font-size: 15px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 .pv-field:focus {
-  border-color: #f4c2d3;
+  border-color: var(--pv-rose-200);
   box-shadow: 0 0 0 4px rgba(244, 194, 211, 0.15);
   background: rgba(18, 10, 13, 0.85);
 }
@@ -400,12 +429,12 @@
   bottom: 8px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #f4c2d3, #e47fa3);
+  background: linear-gradient(90deg, var(--pv-rose-200), var(--pv-rose-400));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease;
 }
-.pv-nav-link:hover { color: #f7e9ee; }
+.pv-nav-link:hover { color: var(--pv-rose-50); }
 .pv-nav-link:hover::after { transform: scaleX(1); }
 
 @media (prefers-reduced-motion: reduce) {

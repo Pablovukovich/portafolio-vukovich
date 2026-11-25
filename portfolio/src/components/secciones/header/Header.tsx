@@ -65,7 +65,7 @@ export default function Header() {
             transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
             className="pv-eyebrow mb-5 inline-flex items-center gap-2.5"
           >
-            <span className="h-px w-7 bg-[#f4c2d3]" />
+            <span className="h-px w-7 bg-pv-rose-200" />
             DEVELOPER · FULL STACK
           </motion.p>
 
@@ -81,10 +81,10 @@ export default function Header() {
           <motion.p
             variants={rise}
             transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-            className="mt-7 mb-0 max-w-[460px] text-[19px] leading-[1.55] font-medium text-[#d9c2cb]"
+            className="mt-7 mb-0 max-w-[460px] text-[19px] leading-[1.55] font-medium text-pv-text-lead"
           >
             Full stack Developer. Productos con foco — construyendo el
-            ecosistema <strong className="font-extrabold text-[#f4c2d3]">Knews</strong>.
+            ecosistema <strong className="font-extrabold text-pv-rose-200">Knews</strong>.
           </motion.p>
 
           <motion.div
@@ -145,8 +145,8 @@ export default function Header() {
             <div aria-hidden="true" className="pv-ring-a absolute inset-2.5 rounded-full border-[1.5px] border-[rgba(244,194,211,0.38)] shadow-[0_0_30px_rgba(244,194,211,0.15)]" />
             <div aria-hidden="true" className="pv-ring-b absolute inset-12 rounded-full border border-dashed border-[rgba(244,194,211,0.32)]" />
             <div aria-hidden="true" className="absolute top-1/2 left-1/2 size-0">
-              <span className="pv-orbit absolute -m-1.5 size-3 rounded-full bg-[#f4c2d3] shadow-[0_0_18px_4px_rgba(244,194,211,0.65)]" />
-              <span className="pv-orbit-rev absolute -m-1 size-2 rounded-full bg-[#e47fa3] shadow-[0_0_14px_3px_rgba(228,127,163,0.6)]" />
+              <span className="pv-orbit absolute -m-1.5 size-3 rounded-full bg-pv-rose-200 shadow-[0_0_18px_4px_rgba(244,194,211,0.65)]" />
+              <span className="pv-orbit-rev absolute -m-1 size-2 rounded-full bg-pv-rose-400 shadow-[0_0_14px_3px_rgba(228,127,163,0.6)]" />
             </div>
             <div className="pv-float absolute inset-[13%] flex items-center justify-center [transform:translateZ(80px)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -167,7 +167,7 @@ export default function Header() {
         onClick={() => scrollToSection("sobreMi")}
         className="absolute bottom-6 left-1/2 hidden h-[46px] w-7 -translate-x-1/2 justify-center rounded-2xl border-[1.5px] border-[rgba(244,194,211,0.4)] pt-2 md:flex"
       >
-        <span className="pv-scroll-dot h-2 w-1 rounded bg-[#f4c2d3]" />
+        <span className="pv-scroll-dot h-2 w-1 rounded bg-pv-rose-200" />
       </button>
     </section>
   );

@@ -17,7 +17,7 @@ export const SobreMi = () => {
       <SectionHeading index="01" label="SOBRE MÍ">
         Desarrollo productos
         <br />
-        <span className="text-[#f4c2d3] italic">con foco en detalle.</span>
+        <span className="text-pv-rose-200 italic">con foco en detalle.</span>
       </SectionHeading>
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -39,16 +39,16 @@ export const SobreMi = () => {
         <Reveal delay={0.1}>
           <div className="pv-card flex h-full flex-col gap-5 p-8 sm:p-10">
             <p className="pv-eyebrow">PERFIL</p>
-            <p className="m-0 text-[17px] leading-[1.75] text-[#e2ccd5]">
+            <p className="m-0 text-[17px] leading-[1.75] text-pv-text">
               Soy estudiante de Ingeniería en Informática y desarrollador Full
               Stack, apasionado por la creación de productos digitales
               completos. Actualmente estoy construyendo{" "}
-              <strong className="text-[#f4c2d3]">Knews</strong>, una marca y
+              <strong className="text-pv-rose-200">Knews</strong>, una marca y
               ecosistema de aplicaciones centrado en la comunidad de Blackpink y
               otros artistas, donde cada proyecto forma parte de una visión
               unificada.
             </p>
-            <p className="m-0 text-[15px] leading-[1.75] text-[#c9b0ba]">
+            <p className="m-0 text-[15px] leading-[1.75] text-pv-text-muted">
               Dentro de este ecosistema desarrollo distintas plataformas,
               incluyendo un portal de noticias, una aplicación de contenido
               visual inspirada en Pinterest, un reproductor multimedia y
@@ -73,14 +73,14 @@ export const SobreMi = () => {
         {apps.map((app, index) => (
           <Reveal key={app.name} delay={index * 0.06}>
             <div className="pv-card pv-lift flex items-center gap-3.5 rounded-[20px]! px-5 py-5">
-              <span className="inline-flex size-10 flex-none items-center justify-center rounded-xl border border-[rgba(244,194,211,0.2)] bg-[rgba(244,194,211,0.1)] text-[13px] font-extrabold text-[#f4c2d3]">
+              <span className="inline-flex size-10 flex-none items-center justify-center rounded-xl border border-[rgba(244,194,211,0.2)] bg-[rgba(244,194,211,0.1)] text-[13px] font-extrabold text-pv-rose-200">
                 {app.initials}
               </span>
               <div className="min-w-0">
-                <p className="m-0 truncate text-sm font-extrabold text-[#f7e9ee]">
+                <p className="m-0 truncate text-sm font-extrabold text-pv-rose-50">
                   {app.name}
                 </p>
-                <p className="m-0 mt-0.5 text-xs text-[#c4aab4]">{app.kind}</p>
+                <p className="m-0 mt-0.5 text-xs text-pv-text-subtle">{app.kind}</p>
               </div>
             </div>
           </Reveal>

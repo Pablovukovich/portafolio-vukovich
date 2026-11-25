@@ -27,7 +27,7 @@ export function TechMarquee() {
             className="font-display inline-flex items-center gap-12 text-[26px] font-extrabold text-[rgba(247,233,238,0.85)] sm:text-[30px]"
           >
             {item}
-            <span className="text-[22px] text-[#e47fa3]">✦</span>
+            <span className="text-[22px] text-pv-rose-400">✦</span>
           </span>
         ))}
       </div>

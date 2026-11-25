@@ -68,7 +68,7 @@ export const Contacto = () => {
           <h2 className="font-display m-0 text-[clamp(56px,8vw,104px)] leading-[0.9] font-black tracking-[-0.03em]">
             <span className="pv-shimmer">Hablemos.</span>
           </h2>
-          <p className="m-0 max-w-[380px] text-[17px] leading-relaxed text-[#d9c2cb]">
+          <p className="m-0 max-w-[380px] text-[17px] leading-relaxed text-pv-text-lead">
             Escribime por acá y el mensaje llega directo a mi email.
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -136,7 +136,7 @@ export const Contacto = () => {
               role="status"
               className={
                 status === "success"
-                  ? "m-0 flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-[rgba(244,194,211,0.35)] bg-[rgba(244,194,211,0.12)] px-4 font-bold text-[#f4c2d3]"
+                  ? "m-0 flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-[rgba(244,194,211,0.35)] bg-[rgba(244,194,211,0.12)] px-4 font-bold text-pv-rose-200"
                   : "m-0 text-sm text-destructive"
               }
             >
@@ -161,7 +161,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={htmlFor} className="text-[13px] font-bold text-[#e2ccd5]">
+      <label htmlFor={htmlFor} className="text-[13px] font-bold text-pv-text">
         {label}
       </label>
       {children}

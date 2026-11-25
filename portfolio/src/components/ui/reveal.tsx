@@ -44,7 +44,7 @@ export function SectionHeading({
         <p className="pv-eyebrow mb-3.5">
           {index} — {label}
         </p>
-        <h2 className="font-display m-0 text-[clamp(38px,5vw,64px)] leading-none font-extrabold tracking-[-0.02em] text-[#f7e9ee]">
+        <h2 className="font-display m-0 text-[clamp(38px,5vw,64px)] leading-none font-extrabold tracking-[-0.02em] text-pv-rose-50">
           {children}
         </h2>
       </div>

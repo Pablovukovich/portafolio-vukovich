@@ -21,7 +21,7 @@ export const Proyectos = () => {
         index="03"
         label="PROYECTOS"
         aside={
-          <p className="m-0 max-w-[380px] text-base leading-relaxed text-[#c9b0ba]">
+          <p className="m-0 max-w-[380px] text-base leading-relaxed text-pv-text-muted">
             Un conjunto de plataformas integradas que comparten datos,
             funcionalidades y una misma visión.
           </p>
@@ -29,7 +29,7 @@ export const Proyectos = () => {
       >
         El ecosistema
         <br />
-        <span className="text-[#f4c2d3] italic">Knews.</span>
+        <span className="text-pv-rose-200 italic">Knews.</span>
       </SectionHeading>
 
       {featured ? (
@@ -67,10 +67,10 @@ export const Proyectos = () => {
       <Reveal className="mt-5">
         <Link
           href="/proyectos/blog-knews#documentacion"
-          className="pv-card pv-lift flex flex-wrap items-center justify-between gap-5 px-6 py-7 text-[#f7e9ee] sm:px-9"
+          className="pv-card pv-lift flex flex-wrap items-center justify-between gap-5 px-6 py-7 text-pv-rose-50 sm:px-9"
         >
           <div className="flex items-center gap-4">
-            <span className="inline-flex size-[52px] items-center justify-center rounded-2xl border border-[rgba(244,194,211,0.22)] bg-[rgba(244,194,211,0.1)] text-[#f4c2d3]">
+            <span className="inline-flex size-[52px] items-center justify-center rounded-2xl border border-[rgba(244,194,211,0.22)] bg-[rgba(244,194,211,0.1)] text-pv-rose-200">
               <BookOpenText className="size-[22px]" aria-hidden="true" />
             </span>
             <div>
@@ -134,12 +134,12 @@ function FeaturedCard({ project }: { project: Project }) {
         <div className="flex items-center gap-3">
           <span className="pv-eyebrow tracking-[0.26em]!">PROYECTO DESTACADO</span>
           <span className="h-px w-10 bg-[rgba(244,194,211,0.4)]" />
-          <span className="text-[13px] font-extrabold text-[#e47fa3]">01</span>
+          <span className="text-[13px] font-extrabold text-pv-rose-400">01</span>
         </div>
-        <h3 className="font-display m-0 text-[clamp(40px,5vw,64px)] leading-[0.95] font-black tracking-[-0.02em] text-[#f4c2d3]">
+        <h3 className="font-display m-0 text-[clamp(40px,5vw,64px)] leading-[0.95] font-black tracking-[-0.02em] text-pv-rose-200">
           {project.title}
         </h3>
-        <p className="m-0 max-w-[460px] text-base leading-[1.65] text-[#e2ccd5]">
+        <p className="m-0 max-w-[460px] text-base leading-[1.65] text-pv-text">
           {project.description}
         </p>
         <TechTags technologies={project.technologies} />
@@ -168,12 +168,12 @@ function StandaloneCard({ project, number }: { project: Project; number: number 
         <div className="flex flex-wrap items-center gap-3">
           <span className="pv-eyebrow tracking-[0.26em]!">PROYECTO</span>
           <span className="h-px w-10 bg-[rgba(244,194,211,0.4)]" />
-          <span className="text-[13px] font-extrabold text-[#e47fa3]">
+          <span className="text-[13px] font-extrabold text-pv-rose-400">
             {String(number).padStart(2, "0")}
           </span>
           {project.status ? (
             <span className="pv-tag ml-auto gap-2">
-              <span className="pv-glow size-1.5 rounded-full bg-[#f4c2d3]" />
+              <span className="pv-glow size-1.5 rounded-full bg-pv-rose-200" />
               {project.status}
             </span>
           ) : null}
@@ -181,7 +181,7 @@ function StandaloneCard({ project, number }: { project: Project; number: number 
         <h3 className="font-display m-0 text-[clamp(56px,7vw,96px)] leading-[0.9] font-black tracking-[-0.03em]">
           <span className="pv-shimmer">{project.title}</span>
         </h3>
-        <p className="m-0 max-w-[460px] text-base leading-[1.65] text-[#e2ccd5]">
+        <p className="m-0 max-w-[460px] text-base leading-[1.65] text-pv-text">
           {project.description}
         </p>
         <TechTags technologies={project.technologies} />
@@ -227,15 +227,15 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,10,13,0.15)_0%,rgba(18,10,13,0.55)_40%,rgba(18,10,13,0.97)_82%)]"
       />
-      <span className="absolute top-6 right-7 text-[13px] font-extrabold text-[#f4c2d3]">
+      <span className="absolute top-6 right-7 text-[13px] font-extrabold text-pv-rose-200">
         {String(number).padStart(2, "0")}
       </span>
       <div className="relative flex flex-col gap-3.5 p-7 sm:p-8">
         <span className="pv-eyebrow tracking-[0.26em]!">PROYECTO</span>
-        <h3 className="font-display m-0 text-4xl leading-none font-black text-[#f4c2d3] sm:text-[40px]">
+        <h3 className="font-display m-0 text-4xl leading-none font-black text-pv-rose-200 sm:text-[40px]">
           {project.title}
         </h3>
-        <p className="m-0 max-w-[460px] text-[15px] leading-relaxed text-[#e2ccd5]">
+        <p className="m-0 max-w-[460px] text-[15px] leading-relaxed text-pv-text">
           {project.description}
         </p>
         <TechTags technologies={project.technologies} />

@@ -34,10 +34,10 @@ export const Skills = () => {
                 className="absolute -top-16 -right-16 size-[200px] rounded-full bg-[radial-gradient(circle,rgba(228,127,163,0.22),transparent_70%)]"
               />
               <div className="relative flex items-center justify-between gap-4">
-                <h3 className="font-display m-0 text-[28px] font-extrabold text-[#f7e9ee]">
+                <h3 className="font-display m-0 text-[28px] font-extrabold text-pv-rose-50">
                   {group.title}
                 </h3>
-                <span className="text-[13px] font-extrabold text-[#e47fa3]">
+                <span className="text-[13px] font-extrabold text-pv-rose-400">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>

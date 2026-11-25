@@ -148,12 +148,15 @@ function FeaturedCard({ project }: { project: Project }) {
         </div>
       </div>
       <div className="relative min-h-[300px] overflow-hidden [background:radial-gradient(500px_360px_at_60%_40%,rgba(140,52,78,0.4),transparent_70%)]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={project.image}
-          alt={`Vista de ${project.title}`}
-          className="pv-zoom absolute inset-6 h-[calc(100%-48px)] w-[calc(100%-48px)] object-contain"
-        />
+        <div className="absolute inset-6">
+          <Image
+            src={project.image}
+            alt={`Vista de ${project.title}`}
+            fill
+            sizes="(min-width: 1024px) 528px, calc(100vw - 80px)"
+            className="pv-zoom object-contain"
+          />
+        </div>
       </div>
     </TiltCard>
   );
@@ -217,11 +220,12 @@ function StandaloneCard({ project, number }: { project: Project; number: number 
 function ProjectCard({ project, number }: { project: Project; number: number }) {
   return (
     <TiltCard as="article" className="flex h-full min-h-[440px] flex-col justify-end">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={project.image}
         alt={`Vista previa de ${project.title}`}
-        className="pv-zoom absolute inset-0 size-full object-cover"
+        fill
+        sizes="(min-width: 1024px) 566px, (min-width: 768px) calc(50vw - 34px), calc(100vw - 32px)"
+        className="pv-zoom object-cover"
       />
       <div
         aria-hidden="true"

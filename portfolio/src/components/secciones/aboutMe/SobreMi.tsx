@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { Reveal, SectionHeading } from "@/components/ui/reveal";
 import { TiltCard } from "@/components/ui/tilt-card";
 
@@ -27,10 +29,12 @@ export const SobreMi = () => {
               aria-hidden="true"
               className="absolute inset-0 [background:radial-gradient(500px_300px_at_30%_20%,rgba(244,194,211,0.12),transparent_60%)]"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/ecosistema.png"
               alt="Diagrama del ecosistema de apps Knews"
+              width={800}
+              height={800}
+              sizes="(min-width: 1024px) 510px, calc(100vw - 88px)"
               className="pv-zoom relative max-h-[420px] w-full object-contain"
             />
           </TiltCard>

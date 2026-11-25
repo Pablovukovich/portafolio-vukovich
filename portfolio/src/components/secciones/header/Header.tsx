@@ -9,6 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
+import Image from "next/image";
 import { useRef, type PointerEvent } from "react";
 
 import { useSectionNavigation } from "@/components/section-navigation";
@@ -163,12 +164,14 @@ export default function Header() {
               <span className="pv-orbit absolute -m-1.5 size-3 rounded-full bg-pv-rose-200 shadow-[0_0_18px_4px_rgba(244,194,211,0.65)]" />
               <span className="pv-orbit-rev absolute -m-1 size-2 rounded-full bg-pv-rose-400 shadow-[0_0_14px_3px_rgba(228,127,163,0.6)]" />
             </div>
-            <div className="pv-float absolute inset-[13%] flex items-center justify-center [transform:translateZ(80px)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="pv-float absolute inset-[13%] [transform:translateZ(80px)]">
+              <Image
                 src="/logo-def-1.png"
                 alt="Logo PV en 3D"
-                className="size-full object-contain [filter:drop-shadow(0_30px_40px_rgba(0,0,0,0.55))_drop-shadow(0_0_30px_rgba(244,194,211,0.25))]"
+                fill
+                preload
+                sizes="(min-width: 640px) 340px, 237px"
+                className="object-contain [filter:drop-shadow(0_30px_40px_rgba(0,0,0,0.55))_drop-shadow(0_0_30px_rgba(244,194,211,0.25))]"
               />
             </div>
             <div aria-hidden="true" className="absolute inset-x-1/4 -bottom-2.5 h-[34px] rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,0.6),transparent)] [transform:translateZ(-40px)]" />

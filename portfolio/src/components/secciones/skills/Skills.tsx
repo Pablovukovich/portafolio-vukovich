@@ -1,7 +1,10 @@
 "use client";
 
-import { Reveal, SectionHeading } from "@/components/ui/reveal";
-import { TiltCard } from "@/components/ui/tilt-card";
+import {
+  RevealGroup,
+  RevealItem,
+  SectionHeading,
+} from "@/components/ui/reveal";
 
 const groups = [
   {
@@ -25,33 +28,31 @@ export const Skills = () => {
         Mi stack.
       </SectionHeading>
 
-      <div className="grid gap-5 lg:grid-cols-3">
-        {groups.map((group, index) => (
-          <Reveal key={group.title} delay={index * 0.08}>
-            <TiltCard className="flex h-full min-h-[280px] flex-col gap-5 p-8">
-              <div
-                aria-hidden="true"
-                className="absolute -top-16 -right-16 size-[200px] rounded-full bg-[radial-gradient(circle,rgba(228,127,163,0.22),transparent_70%)]"
-              />
-              <div className="relative flex items-center justify-between gap-4">
-                <h3 className="font-display m-0 text-[28px] font-extrabold text-pv-rose-50">
-                  {group.title}
-                </h3>
+      {/* One ruled row per specialty. Nothing here is clickable, so the tags
+          are plain pv-tag with no hover. */}
+      <RevealGroup>
+        <ul className="m-0 list-none border-b border-[rgba(244,194,211,0.14)] p-0">
+          {groups.map((group, index) => (
+            <li key={group.title}>
+              <RevealItem className="grid grid-cols-[1.75rem_1fr] items-baseline gap-x-5 gap-y-5 border-t border-[rgba(244,194,211,0.14)] py-8 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.5fr)] md:items-center md:gap-x-8 md:py-10 lg:grid-cols-[3rem_minmax(0,1.15fr)_minmax(0,1.5fr)]">
                 <span className="text-[13px] font-extrabold text-pv-rose-400">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-              </div>
-              <div className="relative flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span key={item} className="pv-chip">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </TiltCard>
-          </Reveal>
-        ))}
-      </div>
+                <h3 className="font-display m-0 text-[clamp(28px,2.7vw,36px)] leading-none font-extrabold text-pv-rose-50 lg:whitespace-nowrap">
+                  {group.title}
+                </h3>
+                <ul className="col-span-2 m-0 flex list-none flex-wrap gap-2 p-0 md:col-span-1">
+                  {group.items.map((item) => (
+                    <li key={item}>
+                      <span className="pv-tag">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </RevealItem>
+            </li>
+          ))}
+        </ul>
+      </RevealGroup>
     </>
   );
 };

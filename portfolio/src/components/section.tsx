@@ -45,7 +45,12 @@ export function HomeMain({
   const { setSectionNode } = useSectionNavigation();
 
   return (
-    <main ref={(node) => setSectionNode("top", node)} className={className}>
+    <main
+      id="contenido"
+      tabIndex={-1}
+      ref={(node) => setSectionNode("top", node)}
+      className={`outline-none ${className ?? ""}`}
+    >
       {children}
     </main>
   );

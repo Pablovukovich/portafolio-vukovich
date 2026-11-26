@@ -58,7 +58,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <main
+      id="contenido"
+      tabIndex={-1}
+      className="mx-auto w-full max-w-6xl px-4 py-10 outline-none sm:px-6 sm:py-14"
+    >
       <BackToProjectsButton />
 
       <ProjectHeader project={project} />

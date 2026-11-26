@@ -518,6 +518,9 @@ a.pv-chip:active, button.pv-chip:active { transform: scale(0.97); }
 .pv-nav-link:focus-visible { color: var(--pv-rose-50); border-radius: 6px; }
 .pv-nav-link:focus-visible::after { transform: scaleX(1); }
 .pv-nav-link:active { color: var(--pv-rose-200); }
+/* The section being read: lighter text; its underline is the sliding
+   indicator drawn by SiteNav. */
+.pv-nav-link[aria-current="location"] { color: var(--pv-rose-50); }
 
 /* Added by components that watch their own visibility (hero, marquee):
    loops stop while the element is off screen. */

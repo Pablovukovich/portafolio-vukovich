@@ -477,6 +477,14 @@ a.pv-chip:active, button.pv-chip:active { transform: scale(0.97); }
   background: rgba(18, 10, 13, 0.85);
 }
 .pv-field::placeholder { color: rgba(234, 213, 221, 0.5); }
+/* Invalid field (set through aria-invalid by the form). */
+.pv-field[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+.pv-field[aria-invalid="true"]:focus {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--destructive) 25%, transparent);
+}
 
 .pv-nav-link {
   position: relative;

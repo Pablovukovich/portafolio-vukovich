@@ -13,6 +13,7 @@ import {
   type FieldName,
 } from "@/lib/contact-validation";
 import { duration, ease } from "@/lib/motion";
+import { socialLinks } from "@/lib/social";
 
 type Errors = FieldErrors;
 type Status = "idle" | "sending" | "success" | "error";
@@ -137,11 +138,11 @@ export const Contacto = () => {
             Escribime por acá y el mensaje llega directo a mi email.
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <a className="pv-chip" href="https://www.linkedin.com/in/pablo-vukovich/" target="_blank" rel="noreferrer">
+            <a className="pv-chip" href={socialLinks.linkedin} target="_blank" rel="noreferrer">
               <Link2 className="size-3.5" aria-hidden="true" />
               LinkedIn
             </a>
-            <a className="pv-chip" href="https://github.com/Pablovukovich" target="_blank" rel="noreferrer">
+            <a className="pv-chip" href={socialLinks.github} target="_blank" rel="noreferrer">
               <CodeXml className="size-3.5" aria-hidden="true" />
               GitHub
             </a>

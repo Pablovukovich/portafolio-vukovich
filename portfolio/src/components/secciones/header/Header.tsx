@@ -16,6 +16,7 @@ import { useRef, type PointerEvent } from "react";
 
 import { useSectionNavigation } from "@/components/section-navigation";
 import { duration, ease, revealVariants } from "@/lib/motion";
+import { socialLinks } from "@/lib/social";
 import { cn } from "@/lib/utils";
 
 const riseTransition = { duration: duration.slow, ease };
@@ -157,11 +158,11 @@ export default function Header() {
             transition={riseTransition}
             className="mt-6 flex flex-wrap gap-2"
           >
-            <a className="pv-chip" href="https://www.linkedin.com/in/pablo-vukovich/" target="_blank" rel="noreferrer">
+            <a className="pv-chip" href={socialLinks.linkedin} target="_blank" rel="noreferrer">
               <Link2 className="size-3.5" aria-hidden="true" />
               LinkedIn
             </a>
-            <a className="pv-chip" href="https://github.com/Pablovukovich" target="_blank" rel="noreferrer">
+            <a className="pv-chip" href={socialLinks.github} target="_blank" rel="noreferrer">
               <CodeXml className="size-3.5" aria-hidden="true" />
               GitHub
             </a>

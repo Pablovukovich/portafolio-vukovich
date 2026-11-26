@@ -120,12 +120,17 @@ export function SectionNavigationProvider({ children }: PropsWithChildren) {
   const subscribe = useCallback((onChange: () => void) => {
     window.addEventListener("scroll", onChange, { passive: true });
     window.addEventListener("resize", onChange);
-    // Also read once after mount, when a reload restores a scroll position.
+    // Also read once after mount, when a reload restores a scroll position,
+    // and whenever the page changes height (images loading, a banner growing)
+    // without any scroll or resize event.
     const frame = window.requestAnimationFrame(onChange);
+    const observer = new ResizeObserver(onChange);
+    observer.observe(document.body);
     return () => {
       window.removeEventListener("scroll", onChange);
       window.removeEventListener("resize", onChange);
       window.cancelAnimationFrame(frame);
+      observer.disconnect();
     };
   }, []);
 

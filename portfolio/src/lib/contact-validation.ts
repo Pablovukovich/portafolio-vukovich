@@ -37,3 +37,10 @@ export function validateField(field: FieldName, raw: string): string | undefined
   }
   return undefined;
 }
+
+/**
+ * Name of the hidden anti-bot field. It is deliberately not a word autofill
+ * and password managers recognise (like "website" or "url"), so a real
+ * visitor's browser does not fill it and get their message dropped.
+ */
+export const HONEYPOT_FIELD = "hp_check";

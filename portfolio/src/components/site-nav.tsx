@@ -47,9 +47,13 @@ export function SiteNav() {
     };
   }, [open]);
 
-  // Tabbing out of the open menu closes it.
+  // Tabbing out of the open menu closes it. Only when focus really moved to
+  // another element: Safari and iOS do not focus a button on click, so the
+  // blur caused by tapping a menu item arrives with relatedTarget null and
+  // must not close the menu before that tap lands.
   const handleBlur = (event: FocusEvent<HTMLElement>) => {
-    if (open && !event.currentTarget.contains(event.relatedTarget)) {
+    const next = event.relatedTarget;
+    if (open && next instanceof Node && !event.currentTarget.contains(next)) {
       setOpen(false);
     }
   };
@@ -125,7 +129,7 @@ export function SiteNav() {
           ref={toggleRef}
           type="button"
           aria-expanded={open}
-          aria-controls="menu-movil"
+          aria-controls={open ? "menu-movil" : undefined}
           onClick={() => setOpen((current) => !current)}
           className="pv-btn pv-btn-ghost min-h-11! px-4! text-sm! md:hidden"
         >

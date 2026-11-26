@@ -7,6 +7,7 @@ import { useState, type FocusEvent, type FormEvent, type ReactNode } from "react
 import { Reveal } from "@/components/ui/reveal";
 import {
   FIELDS,
+  HONEYPOT_FIELD,
   LIMITS,
   validateField,
   type FieldErrors,
@@ -66,7 +67,7 @@ export const Contacto = () => {
 
     // Honeypot: a hidden field that people never fill. If it has a value it
     // is a bot, so pretend it worked and send nothing.
-    if (String(data.get("website") ?? "") !== "") {
+    if (String(data.get(HONEYPOT_FIELD) ?? "") !== "") {
       setStatus("success");
       form.reset();
       return;
@@ -161,7 +162,14 @@ export const Contacto = () => {
           <div aria-hidden="true" className="absolute -left-[9999px] size-0 overflow-hidden">
             <label>
               Sitio web
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+              <input
+                type="text"
+                name={HONEYPOT_FIELD}
+                tabIndex={-1}
+                autoComplete="off"
+                data-1p-ignore
+                data-lpignore="true"
+              />
             </label>
           </div>
 

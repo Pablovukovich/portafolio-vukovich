@@ -4,11 +4,10 @@ import { Resend } from "resend";
 import { EmailTemplate } from "@/components/secciones/contacto/resend/email-template";
 import {
   FIELDS,
+  HONEYPOT_FIELD,
   validateField,
   type FieldErrors,
 } from "@/lib/contact-validation";
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 /** The form sends well under 3 KB; anything bigger is not the form. */
 const MAX_BODY_BYTES = 10_000;
@@ -23,10 +22,14 @@ function error(message: string, status: number, fields?: FieldErrors) {
 
 export async function POST(request: Request) {
   try {
-    // Read the body as text first so an oversized request is rejected before
-    // it is parsed.
+    // Reject an oversized request from its declared length before reading it,
+    // and check the real size in bytes once it is read.
+    const declared = Number(request.headers.get("content-length"));
+    if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
+      return error("La solicitud es demasiado grande.", 413);
+    }
     const raw = await request.text();
-    if (raw.length > MAX_BODY_BYTES) {
+    if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
       return error("La solicitud es demasiado grande.", 413);
     }
 
@@ -43,7 +46,8 @@ export async function POST(request: Request) {
 
     // Honeypot: a hidden field that people never fill. A bot that fills it
     // gets a normal-looking answer, and nothing is sent.
-    if (typeof input.website === "string" && input.website.trim() !== "") {
+    if (typeof input[HONEYPOT_FIELD] === "string" &&
+      (input[HONEYPOT_FIELD] as string).trim() !== "") {
       console.warn("[contact] honeypot filled: message dropped");
       return Response.json({ ok: true });
     }
@@ -67,6 +71,15 @@ export async function POST(request: Request) {
     const name = (input.name as string).trim();
     const email = (input.email as string).trim();
     const message = (input.message as string).trim();
+
+    // Built here, not at import time, so a missing key fails this request
+    // with a clear log line instead of breaking the build.
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error("[contact] RESEND_API_KEY is not set");
+      return error(GENERIC_ERROR, 500);
+    }
+    const resend = new Resend(apiKey);
 
     const emailHtml = await render(EmailTemplate({ name, email, message }));
 

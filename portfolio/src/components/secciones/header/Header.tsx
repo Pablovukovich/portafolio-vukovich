@@ -208,7 +208,7 @@ export default function Header() {
         type="button"
         aria-label="Bajar a Sobre mí"
         onClick={() => scrollToSection("sobreMi")}
-        className="absolute bottom-6 left-1/2 hidden h-[46px] w-7 -translate-x-1/2 justify-center rounded-2xl border-[1.5px] border-[rgba(244,194,211,0.4)] pt-2 md:flex"
+        className="absolute bottom-6 left-1/2 hidden h-[46px] w-7 -translate-x-1/2 justify-center rounded-2xl border-[1.5px] border-[rgba(244,194,211,0.4)] pt-2 after:absolute after:-inset-x-2 after:inset-y-0 after:content-[''] md:flex"
       >
         <span className="pv-scroll-dot h-2 w-1 rounded bg-pv-rose-200" />
       </button>

@@ -80,7 +80,7 @@ export function SiteNav() {
         <button
           type="button"
           onClick={() => go("top")}
-          className="flex min-h-11 items-center gap-2.5 text-sm font-extrabold text-pv-rose-50"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-2.5 text-sm font-extrabold text-pv-rose-50"
         >
           <span className="inline-flex size-[34px] items-center justify-center rounded-full bg-[linear-gradient(140deg,var(--pv-rose-200),var(--pv-wine))] text-xs font-extrabold tracking-[0.04em] text-pv-ink">
             PV

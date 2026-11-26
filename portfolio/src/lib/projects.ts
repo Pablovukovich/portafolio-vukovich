@@ -14,8 +14,15 @@ export type Project = {
   title: string;
   description: string;
   image: string;
+  /** Live demo of the project, if there is one (external URL). */
   projectUrl?: string;
+  /** Source code repository, if it is public (external URL). */
+  repoUrl?: string;
   documentationUrl?: string;
+  /** Your role in the project (e.g. "Diseño y desarrollo"). Shown on cards. */
+  role?: string;
+  /** Year the project was made or started. Shown on cards. */
+  year?: number;
   technologies: string[];
   featured?: boolean;
   /** Not part of the Knews ecosystem: shown in its own block. */
@@ -29,6 +36,8 @@ export type Project = {
   details: ProjectDetails;
 };
 
+// TODO(contenido): completar role, year, repoUrl y projectUrl de cada proyecto.
+// Son opcionales: la interfaz solo muestra los que existan.
 export const projects: Project[] = [
   {
     slug: "panel-knews",

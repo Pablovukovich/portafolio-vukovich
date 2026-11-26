@@ -243,6 +243,21 @@
   to { transform: rotate(360deg) translateX(var(--orbit, 210px)) rotate(-360deg); }
 }
 
+/* Project picture morph between a card and its case study
+   (see components/proyecto/project-transition.tsx). */
+::view-transition-group(.morph) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 /* In a layer so Tailwind utilities (hidden, md:inline-flex, …) can override these. */
 @layer components {
 .pv-shimmer {

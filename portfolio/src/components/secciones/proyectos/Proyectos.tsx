@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ProjectMeta } from "@/components/proyecto/project-meta";
+import { ProjectImageTransition } from "@/components/proyecto/project-transition";
 import { TechTags } from "@/components/proyecto/tech-tags";
 import { Reveal, SectionHeading } from "@/components/ui/reveal";
 import { TiltCard } from "@/components/ui/tilt-card";
@@ -152,13 +153,15 @@ function FeaturedCard({ project, number }: { project: Project; number: string })
       </div>
       <div className="relative min-h-[300px] overflow-hidden [background:radial-gradient(500px_360px_at_60%_40%,rgba(140,52,78,0.4),transparent_70%)]">
         <div className="absolute inset-6">
-          <Image
-            src={project.image}
-            alt={`Vista de ${project.title}`}
-            fill
-            sizes="(min-width: 1024px) 528px, calc(100vw - 80px)"
-            className="pv-zoom object-contain"
-          />
+          <ProjectImageTransition slug={project.slug}>
+            <Image
+              src={project.image}
+              alt={`Vista de ${project.title}`}
+              fill
+              sizes="(min-width: 1024px) 528px, calc(100vw - 80px)"
+              className="pv-zoom object-contain"
+            />
+          </ProjectImageTransition>
         </div>
       </div>
     </TiltCard>
@@ -207,18 +210,20 @@ function StandaloneCard({ project, number }: { project: Project; number: string 
       </div>
 
       <div className="relative grid min-h-[360px] grid-cols-2 gap-3 p-4 [background:radial-gradient(500px_360px_at_60%_40%,rgba(140,52,78,0.4),transparent_70%)] sm:p-6">
-        {gallery.map((photo) => (
+        {gallery.map((photo, index) => (
           <div
             key={photo.src}
             className="relative min-h-[320px] overflow-hidden rounded-[20px] border border-[rgba(244,194,211,0.16)]"
           >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(min-width: 1024px) 25vw, 45vw"
-              className="pv-zoom object-cover object-top"
-            />
+            <ProjectImageTransition slug={project.slug} enabled={index === 0}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 1024px) 25vw, 45vw"
+                className="pv-zoom object-cover object-top"
+              />
+            </ProjectImageTransition>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(18,10,13,0.55)_100%)]"
@@ -237,13 +242,15 @@ function ProjectCard({ project, number }: { project: Project; number: string }) 
       strength={4}
       className="group flex h-full min-h-[440px] flex-col justify-end"
     >
-      <Image
-        src={project.image}
-        alt={`Vista previa de ${project.title}`}
-        fill
-        sizes="(min-width: 1024px) 566px, (min-width: 768px) calc(50vw - 34px), calc(100vw - 32px)"
-        className="pv-zoom object-cover"
-      />
+      <ProjectImageTransition slug={project.slug}>
+        <Image
+          src={project.image}
+          alt={`Vista previa de ${project.title}`}
+          fill
+          sizes="(min-width: 1024px) 566px, (min-width: 768px) calc(50vw - 34px), calc(100vw - 32px)"
+          className="pv-zoom object-cover"
+        />
+      </ProjectImageTransition>
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,10,13,0.15)_0%,rgba(18,10,13,0.55)_40%,rgba(18,10,13,0.97)_82%)]"

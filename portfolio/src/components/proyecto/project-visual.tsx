@@ -2,6 +2,8 @@ import Image from "next/image";
 
 import type { Project } from "@/lib/projects";
 
+import { ProjectImageTransition } from "./project-transition";
+
 /**
  * The project's picture(s). Projects with a gallery show it here (it already
  * contains the main image); the others show their main image: the hub's
@@ -18,14 +20,16 @@ export function ProjectVisual({ project }: { project: Project }) {
             key={photo.src}
             className="relative aspect-[3/4] overflow-hidden rounded-[24px] border border-[rgba(244,194,211,0.16)]"
           >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              preload={index === 0}
-              sizes="(min-width: 1024px) 440px, 50vw"
-              className="object-cover object-top"
-            />
+            <ProjectImageTransition slug={project.slug} enabled={index === 0}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                preload={index === 0}
+                sizes="(min-width: 1024px) 440px, 50vw"
+                className="object-cover object-top"
+              />
+            </ProjectImageTransition>
           </div>
         ))}
       </div>
@@ -40,15 +44,17 @@ export function ProjectVisual({ project }: { project: Project }) {
         <div className="absolute inset-0 [background:radial-gradient(600px_400px_at_60%_40%,rgba(140,52,78,0.4),transparent_70%)]" />
       ) : null}
       <div className={contain ? "absolute inset-6 sm:inset-10" : "absolute inset-0"}>
-        <Image
-          src={project.image}
-          alt={`Vista de ${project.title}`}
-          fill
-          preload
-          sizes="(min-width: 1152px) 1152px, 100vw"
-          style={{ objectPosition: project.imagePosition }}
-          className={contain ? "object-contain" : "object-cover"}
-        />
+        <ProjectImageTransition slug={project.slug}>
+          <Image
+            src={project.image}
+            alt={`Vista de ${project.title}`}
+            fill
+            preload
+            sizes="(min-width: 1152px) 1152px, 100vw"
+            style={{ objectPosition: project.imagePosition }}
+            className={contain ? "object-contain" : "object-cover"}
+          />
+        </ProjectImageTransition>
       </div>
     </div>
   );

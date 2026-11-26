@@ -5,37 +5,20 @@ import { Check, CodeXml, Link2, LoaderCircle, Send, TriangleAlert } from "lucide
 import { useState, type FocusEvent, type FormEvent, type ReactNode } from "react";
 
 import { Reveal } from "@/components/ui/reveal";
+import {
+  FIELDS,
+  LIMITS,
+  validateField,
+  type FieldErrors,
+  type FieldName,
+} from "@/lib/contact-validation";
 import { duration, ease } from "@/lib/motion";
 
-type FieldName = "name" | "email" | "message";
-type Errors = Partial<Record<FieldName, string>>;
+type Errors = FieldErrors;
 type Status = "idle" | "sending" | "success" | "error";
-
-const FIELDS: FieldName[] = ["name", "email", "message"];
-const LIMITS: Record<FieldName, number> = { name: 80, email: 120, message: 2000 };
-const MIN_MESSAGE = 10;
 
 function isFieldName(name: string): name is FieldName {
   return (FIELDS as string[]).includes(name);
-}
-
-/** Returns the error message for a field, or undefined when it is valid. */
-function validate(field: FieldName, raw: string): string | undefined {
-  const value = raw.trim();
-  if (!value) {
-    return {
-      name: "Escribí tu nombre.",
-      email: "Escribí tu email.",
-      message: "Escribí tu mensaje.",
-    }[field];
-  }
-  if (field === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-    return "Revisá el email: parece incompleto.";
-  }
-  if (field === "message" && value.length < MIN_MESSAGE) {
-    return `Contame un poco más (mínimo ${MIN_MESSAGE} caracteres).`;
-  }
-  return undefined;
 }
 
 const fade = {
@@ -69,7 +52,7 @@ export const Contacto = () => {
 
     const nextErrors: Errors = {};
     for (const field of FIELDS) {
-      const error = validate(field, values[field]);
+      const error = validateField(field, values[field]);
       if (error) nextErrors[field] = error;
     }
     setErrors(nextErrors);
@@ -111,7 +94,7 @@ export const Contacto = () => {
     if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
     if (!isFieldName(target.name) || !target.value.trim()) return;
     const field = target.name;
-    setErrors((current) => ({ ...current, [field]: validate(field, target.value) }));
+    setErrors((current) => ({ ...current, [field]: validateField(field, target.value) }));
   };
 
   // While typing: clear a shown error as soon as the field becomes valid, and
@@ -123,7 +106,7 @@ export const Contacto = () => {
     if (!isFieldName(target.name)) return;
     const field = target.name;
     setErrors((current) =>
-      current[field] ? { ...current, [field]: validate(field, target.value) } : current,
+      current[field] ? { ...current, [field]: validateField(field, target.value) } : current,
     );
   };
 

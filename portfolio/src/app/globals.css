@@ -212,10 +212,6 @@
   from { transform: rotateX(74deg) rotateZ(0deg); }
   to { transform: rotateX(74deg) rotateZ(360deg); }
 }
-@keyframes pvSpinB {
-  from { transform: rotateX(62deg) rotateY(18deg) rotateZ(360deg); }
-  to { transform: rotateX(62deg) rotateY(18deg) rotateZ(0deg); }
-}
 /* The grid is moved with transform (compositor only) by exactly one cell. */
 @keyframes pvGrid {
   from { transform: translateY(0); }
@@ -227,6 +223,12 @@
 }
 @keyframes pvShimmer {
   to { background-position: 220% center; }
+}
+/* One sweep of the highlight across the text. At both ends the visible part of
+   the gradient is plain rose-50, so the text starts and rests with no tint. */
+@keyframes pvShimmerOnce {
+  from { background-position: -20% center; }
+  to { background-position: 120% center; }
 }
 @keyframes pvGlow {
   0%, 100% { opacity: 0.55; transform: scale(1); }
@@ -251,20 +253,24 @@
   color: transparent;
   animation: pvShimmer 6s linear infinite;
 }
+/* Modifier of .pv-shimmer: runs the sweep once, after the entrance, and rests
+   on solid text (also what is shown when animations are off). */
+.pv-shimmer-once {
+  background-position: 120% center;
+  animation: pvShimmerOnce 2.4s ease-in-out 1.1s 1 backwards;
+}
 .pv-floor {
   background-image:
     linear-gradient(rgba(244, 194, 211, 0.16) 1px, transparent 1px),
     linear-gradient(90deg, rgba(244, 194, 211, 0.16) 1px, transparent 1px);
   background-size: 72px 72px, 72px 72px;
-  animation: pvGrid 3.5s linear infinite;
+  animation: pvGrid 14s linear infinite;
   will-change: transform;
 }
 .pv-float { animation: pvFloat 7s ease-in-out infinite; }
 .pv-ring-a { animation: pvSpinA 18s linear infinite; }
-.pv-ring-b { animation: pvSpinB 26s linear infinite; }
 .pv-glow { animation: pvGlow 6s ease-in-out infinite; }
 .pv-orbit { animation: pvOrbit 14s linear infinite; }
-.pv-orbit-rev { animation: pvOrbit 22s linear infinite reverse; }
 .pv-marquee { animation: pvMarquee 38s linear infinite; }
 .pv-scroll-dot { animation: pvDot 1.8s ease-in-out infinite; }
 
@@ -490,8 +496,8 @@ a.pv-chip:active, button.pv-chip:active { transform: scale(0.97); }
 .pv-paused, .pv-paused * { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pv-shimmer, .pv-floor, .pv-float, .pv-ring-a, .pv-ring-b, .pv-glow,
-  .pv-orbit, .pv-orbit-rev, .pv-marquee, .pv-scroll-dot {
+  .pv-shimmer, .pv-shimmer-once, .pv-floor, .pv-float, .pv-ring-a, .pv-glow,
+  .pv-orbit, .pv-marquee, .pv-scroll-dot {
     animation: none !important;
   }
   .pv-tilt .pv-zoom, .pv-lift, .pv-btn, .pv-btn svg, .pv-chip,

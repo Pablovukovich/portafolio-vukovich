@@ -1,33 +1,53 @@
 "use client";
 
-import { ArrowUpRight, CodeXml, Download, Link2 } from "lucide-react";
+import { ArrowUpRight, CodeXml, Link2 } from "lucide-react";
 import {
   motion,
   useInView,
   useMotionValue,
   useReducedMotion,
+  useScroll,
   useSpring,
   useTransform,
+  type Variants,
 } from "motion/react";
 import Image from "next/image";
 import { useRef, type PointerEvent } from "react";
 
 import { useSectionNavigation } from "@/components/section-navigation";
+import { duration, ease, revealVariants } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const rise = {
-  hidden: { opacity: 0, y: 32 },
-  show: { opacity: 1, y: 0 },
+const riseTransition = { duration: duration.slow, ease };
+
+// The name enters line by line: each line slides up from behind a mask
+// (its wrapper has overflow-hidden), one after the other.
+const titleVariants: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12 } },
 };
+const lineVariants: Variants = {
+  hidden: { y: "110%" },
+  show: { y: "0%", transition: riseTransition },
+};
+const titleLines = ["PABLO", "VUKOVICH"];
 
 export default function Header() {
   const { scrollToSection } = useSectionNavigation();
   const reduceMotion = useReducedMotion();
 
-  // The hero's CSS loops (rings, orbits, grid, glow, shimmer) pause while the
-  // hero is off screen. `initial: true` avoids starting paused on first render.
+  // The hero's CSS loops (ring, orbit, grid, glow) pause while the hero is off
+  // screen. `initial: true` avoids starting paused on first render.
   const heroRef = useRef<HTMLElement>(null);
   const heroInView = useInView(heroRef, { margin: "120px", initial: true });
+
+  // Parallax: while the hero scrolls away, the 3D stage drifts down a little,
+  // so it seems to move slower than the page. Off with reduced motion.
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, 40]);
 
   // Pointer position across the hero (-0.5..0.5) drives the 3D stage.
   const px = useMotionValue(0);
@@ -58,7 +78,7 @@ export default function Header() {
         !heroInView && "pv-paused",
       )}
     >
-      {/* 3D grid floor: the outer plane is tilted, the inner grid slides one
+      {/* 3D grid floor: the outer plane is tilted, the inner grid drifts one
           cell (72px) with a transform. It starts one cell higher so the
           plane stays covered while it moves. */}
       <div
@@ -77,8 +97,8 @@ export default function Header() {
           transition={{ staggerChildren: 0.11, delayChildren: 0.05 }}
         >
           <motion.p
-            variants={rise}
-            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            variants={revealVariants}
+            transition={riseTransition}
             className="pv-eyebrow mb-5 inline-flex items-center gap-2.5"
           >
             <span className="h-px w-7 bg-pv-rose-200" />
@@ -86,17 +106,24 @@ export default function Header() {
           </motion.p>
 
           <motion.h1
-            variants={rise}
-            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            variants={titleVariants}
             className="font-display m-0 text-[clamp(48px,13vw,104px)] lg:text-[clamp(56px,6.6vw,112px)] leading-[0.88] font-black tracking-[-0.035em]"
           >
-            <span className="pv-shimmer block">PABLO</span>
-            <span className="pv-shimmer block">VUKOVICH</span>
+            {titleLines.map((line) => (
+              <span key={line} className="block overflow-hidden">
+                <motion.span
+                  variants={lineVariants}
+                  className="pv-shimmer pv-shimmer-once block"
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
           </motion.h1>
 
           <motion.p
-            variants={rise}
-            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            variants={revealVariants}
+            transition={riseTransition}
             className="mt-7 mb-0 max-w-[460px] text-[19px] leading-[1.55] font-medium text-pv-text-lead"
           >
             Full stack Developer. Productos con foco — construyendo el
@@ -104,8 +131,8 @@ export default function Header() {
           </motion.p>
 
           <motion.div
-            variants={rise}
-            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            variants={revealVariants}
+            transition={riseTransition}
             className="mt-8 flex flex-wrap gap-3"
           >
             <button
@@ -126,8 +153,8 @@ export default function Header() {
           </motion.div>
 
           <motion.div
-            variants={rise}
-            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            variants={revealVariants}
+            transition={riseTransition}
             className="mt-6 flex flex-wrap gap-2"
           >
             <a className="pv-chip" href="https://www.linkedin.com/in/pablo-vukovich/" target="_blank" rel="noreferrer">
@@ -138,31 +165,28 @@ export default function Header() {
               <CodeXml className="size-3.5" aria-hidden="true" />
               GitHub
             </a>
-            <span className="pv-chip">
-              <Download className="size-3.5" aria-hidden="true" />
-              Descargar CV
-            </span>
           </motion.div>
         </motion.div>
 
-        {/* 3D stage */}
-        <div className="relative flex h-[380px] items-center justify-center [perspective:1100px] sm:h-[560px]">
+        {/* 3D stage (shorter on phones so the next section comes up sooner) */}
+        <motion.div
+          style={{ y: reduceMotion ? 0 : stageY }}
+          className="relative flex h-[280px] items-center justify-center [perspective:1100px] sm:h-[560px]"
+        >
           <div
             aria-hidden="true"
-            className="pv-glow absolute size-[300px] rounded-full bg-[radial-gradient(circle,rgba(228,127,163,0.38),rgba(140,52,78,0.18)_45%,transparent_70%)] blur-[20px] sm:size-[420px]"
+            className="pv-glow absolute size-[240px] rounded-full bg-[radial-gradient(circle,rgba(228,127,163,0.38),rgba(140,52,78,0.18)_45%,transparent_70%)] blur-[20px] sm:size-[420px]"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.85, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1], delay: 0.2 }}
+            transition={{ duration: 1.1, ease, delay: 0.2 }}
             style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-            className="relative size-[320px] [--orbit:150px] sm:size-[460px] sm:[--orbit:210px]"
+            className="relative size-[260px] [--orbit:120px] sm:size-[460px] sm:[--orbit:210px]"
           >
             <div aria-hidden="true" className="pv-ring-a absolute inset-2.5 rounded-full border-[1.5px] border-[rgba(244,194,211,0.38)] shadow-[0_0_30px_rgba(244,194,211,0.15)]" />
-            <div aria-hidden="true" className="pv-ring-b absolute inset-12 rounded-full border border-dashed border-[rgba(244,194,211,0.32)]" />
             <div aria-hidden="true" className="absolute top-1/2 left-1/2 size-0">
               <span className="pv-orbit absolute -m-1.5 size-3 rounded-full bg-pv-rose-200 shadow-[0_0_18px_4px_rgba(244,194,211,0.65)]" />
-              <span className="pv-orbit-rev absolute -m-1 size-2 rounded-full bg-pv-rose-400 shadow-[0_0_14px_3px_rgba(228,127,163,0.6)]" />
             </div>
             <div className="pv-float absolute inset-[13%] [transform:translateZ(80px)]">
               <Image
@@ -170,13 +194,13 @@ export default function Header() {
                 alt="Logo PV en 3D"
                 fill
                 preload
-                sizes="(min-width: 640px) 340px, 237px"
+                sizes="(min-width: 640px) 340px, 193px"
                 className="object-contain [filter:drop-shadow(0_30px_40px_rgba(0,0,0,0.55))_drop-shadow(0_0_30px_rgba(244,194,211,0.25))]"
               />
             </div>
             <div aria-hidden="true" className="absolute inset-x-1/4 -bottom-2.5 h-[34px] rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,0.6),transparent)] [transform:translateZ(-40px)]" />
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       <button

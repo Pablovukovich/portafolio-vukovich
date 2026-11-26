@@ -495,7 +495,8 @@ a.pv-chip:active, button.pv-chip:active { transform: scale(0.97); }
   box-shadow: 0 0 0 4px rgba(244, 194, 211, 0.15);
   background: rgba(18, 10, 13, 0.85);
 }
-.pv-field::placeholder { color: rgba(234, 213, 221, 0.5); }
+/* 5.7:1 on the field background (was 4.1:1, below WCAG AA). */
+.pv-field::placeholder { color: rgba(234, 213, 221, 0.62); }
 /* Invalid field (set through aria-invalid by the form). */
 .pv-field[aria-invalid="true"] {
   border-color: var(--destructive);

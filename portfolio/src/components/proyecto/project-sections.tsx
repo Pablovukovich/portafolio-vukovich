@@ -9,7 +9,7 @@ import { TechTags } from "./tech-tags";
 function CaseSection({ label, children }: { label: string; children: ReactNode }) {
   return (
     <Reveal className="grid gap-6 border-t border-[rgba(244,194,211,0.14)] py-12 lg:grid-cols-12 lg:gap-12">
-      <p className="pv-eyebrow lg:col-span-4">{label}</p>
+      <h2 className="pv-eyebrow m-0 lg:col-span-4">{label}</h2>
       <div className="lg:col-span-8">{children}</div>
     </Reveal>
   );
@@ -35,9 +35,9 @@ export function ProjectFeatures({ project }: { project: Project }) {
               {String(index + 1).padStart(2, "0")}
             </span>
             <div>
-              <h2 className="font-display m-0 text-[22px] leading-tight font-extrabold text-pv-rose-50">
+              <h3 className="font-display m-0 text-[22px] leading-tight font-extrabold text-pv-rose-50">
                 {feature.title}
-              </h2>
+              </h3>
               <p className="m-0 mt-2 text-[15px] leading-[1.7] text-pv-text-muted">
                 {feature.description}
               </p>
@@ -60,9 +60,9 @@ export function ProjectStack({ project }: { project: Project }) {
       <div className="grid gap-8 sm:grid-cols-2">
         {groups.map((group) => (
           <div key={group.title}>
-            <h2 className="font-display m-0 mb-4 text-[22px] leading-tight font-extrabold text-pv-rose-50">
+            <h3 className="font-display m-0 mb-4 text-[22px] leading-tight font-extrabold text-pv-rose-50">
               {group.title}
-            </h2>
+            </h3>
             <TechTags technologies={group.items} />
           </div>
         ))}

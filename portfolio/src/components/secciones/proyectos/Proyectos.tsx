@@ -3,11 +3,17 @@
 import { ArrowUpRight, CodeXml } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
 
+import { ProjectMeta } from "@/components/proyecto/project-meta";
+import { TechTags } from "@/components/proyecto/tech-tags";
 import { Reveal, SectionHeading } from "@/components/ui/reveal";
 import { TiltCard } from "@/components/ui/tilt-card";
-import { projects, type Project } from "@/lib/projects";
+import {
+  getProjectLabel,
+  getProjectNumber,
+  projects,
+  type Project,
+} from "@/lib/projects";
 
 export const Proyectos = () => {
   const featured = projects.find((project) => project.featured);
@@ -36,7 +42,7 @@ export const Proyectos = () => {
       {/* The hub: its image is the map of the whole ecosystem. */}
       {featured ? (
         <Reveal>
-          <FeaturedCard project={featured} number={numberOf(featured)} />
+          <FeaturedCard project={featured} number={getProjectNumber(featured)} />
         </Reveal>
       ) : null}
 
@@ -49,7 +55,7 @@ export const Proyectos = () => {
           <div className="grid gap-5 md:grid-cols-2">
             {rest.map((project, index) => (
               <Reveal key={project.slug} delay={(index % 2) * 0.08}>
-                <ProjectCard project={project} number={numberOf(project)} />
+                <ProjectCard project={project} number={getProjectNumber(project)} />
               </Reveal>
             ))}
           </div>
@@ -63,55 +69,13 @@ export const Proyectos = () => {
             <span className="h-px w-10 bg-[rgba(244,194,211,0.4)]" />
           </Reveal>
           <Reveal>
-            <StandaloneCard project={project} number={numberOf(project)} />
+            <StandaloneCard project={project} number={getProjectNumber(project)} />
           </Reveal>
         </div>
       ))}
     </>
   );
 };
-
-/** Position of the project in the data array, as "01", "02", … */
-function numberOf(project: Project) {
-  return String(projects.indexOf(project) + 1).padStart(2, "0");
-}
-
-/**
- * Role · year · status, only with the parts that exist. Renders nothing when
- * the project has none of them.
- */
-function ProjectMeta({ project }: { project: Project }) {
-  const items: ReactNode[] = [];
-  if (project.role) items.push(project.role);
-  if (project.year) items.push(String(project.year));
-  if (project.status) {
-    items.push(
-      <span className="inline-flex items-center gap-2">
-        <span
-          aria-hidden="true"
-          className="pv-glow size-1.5 rounded-full bg-pv-rose-200"
-        />
-        {project.status}
-      </span>,
-    );
-  }
-  if (items.length === 0) return null;
-
-  return (
-    <p className="m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-semibold text-pv-text-muted">
-      {items.map((item, index) => (
-        <Fragment key={index}>
-          {index > 0 ? (
-            <span aria-hidden="true" className="text-pv-rose-400">
-              ·
-            </span>
-          ) : null}
-          <span>{item}</span>
-        </Fragment>
-      ))}
-    </p>
-  );
-}
 
 /**
  * The card's single call to action. It is a stretched link (the whole card is
@@ -158,18 +122,6 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-function TechTags({ technologies }: { technologies: string[] }) {
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {technologies.map((technology) => (
-        <span key={technology} className="pv-tag">
-          {technology}
-        </span>
-      ))}
-    </div>
-  );
-}
-
 // In every card the text column is a flex/grid item with z-index but without
 // `position`, so the stretched link's overlay anchors to the card itself.
 
@@ -182,7 +134,7 @@ function FeaturedCard({ project, number }: { project: Project; number: string })
     >
       <div className="z-[1] flex flex-col gap-5 p-8 sm:p-11">
         <div className="flex items-center gap-3">
-          <span className="pv-eyebrow tracking-[0.26em]!">HUB DEL ECOSISTEMA</span>
+          <span className="pv-eyebrow tracking-[0.26em]! uppercase">{getProjectLabel(project)}</span>
           <span className="h-px w-10 bg-[rgba(244,194,211,0.4)]" />
           <span className="text-[13px] font-extrabold text-pv-rose-400">{number}</span>
         </div>
@@ -228,7 +180,7 @@ function StandaloneCard({ project, number }: { project: Project; number: string 
       <div className="z-[1] flex flex-col gap-5 p-8 sm:p-11">
         <div className="flex flex-wrap items-center gap-3">
           <span className="pv-eyebrow tracking-[0.26em]! uppercase">
-            {project.kind ?? "Proyecto"}
+            {getProjectLabel(project)}
           </span>
           <span className="h-px w-10 bg-[rgba(244,194,211,0.4)]" />
           <span className="text-[13px] font-extrabold text-pv-rose-400">{number}</span>
@@ -300,7 +252,7 @@ function ProjectCard({ project, number }: { project: Project; number: string }) 
         {number}
       </span>
       <div className="z-[1] flex flex-col gap-3.5 p-7 sm:p-8">
-        <span className="pv-eyebrow tracking-[0.26em]!">APP KNEWS</span>
+        <span className="pv-eyebrow tracking-[0.26em]! uppercase">{getProjectLabel(project)}</span>
         <h3 className="font-display m-0 text-4xl leading-none font-black text-pv-rose-200 sm:text-[40px]">
           {project.title}
         </h3>

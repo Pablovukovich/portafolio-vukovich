@@ -47,6 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${fontSans.variable} ${fontDisplay.variable} dark h-full antialiased`}
     >

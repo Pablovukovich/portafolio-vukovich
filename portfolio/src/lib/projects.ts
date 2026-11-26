@@ -18,7 +18,6 @@ export type Project = {
   projectUrl?: string;
   /** Source code repository, if it is public (external URL). */
   repoUrl?: string;
-  documentationUrl?: string;
   /** Your role in the project (e.g. "Diseño y desarrollo"). Shown on cards. */
   role?: string;
   /** Year the project was made or started. Shown on cards. */
@@ -273,4 +272,25 @@ export const projects: Project[] = [
 
 export function getProjectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+
+/** Position of the project in `projects`, as "01", "02", … */
+export function getProjectNumber(project: Project) {
+  return String(projects.indexOf(project) + 1).padStart(2, "0");
+}
+
+/** The label shown above a project's title (cards and case study). */
+export function getProjectLabel(project: Project) {
+  if (project.featured) return "Hub del ecosistema";
+  if (project.standalone) return project.kind ?? "Proyecto";
+  return "App Knews";
+}
+
+/** Previous and next project in `projects` order, wrapping around. */
+export function getAdjacentProjects(project: Project) {
+  const index = projects.indexOf(project);
+  return {
+    previous: projects[(index - 1 + projects.length) % projects.length],
+    next: projects[(index + 1) % projects.length],
+  };
 }

@@ -3,8 +3,6 @@
 import { ArrowLeft } from "lucide-react";
 
 import { useSectionNavigation } from "./section-navigation";
-import { buttonVariants } from "./ui/button";
-import { cn } from "@/lib/utils";
 
 export function BackToProjectsButton() {
   const { scrollToSection } = useSectionNavigation();
@@ -13,12 +11,9 @@ export function BackToProjectsButton() {
     <button
       type="button"
       onClick={() => scrollToSection("proyectos")}
-      className={cn(
-        buttonVariants({ variant: "ghost" }),
-        "mb-6 text-muted-foreground hover:text-foreground",
-      )}
+      className="pv-arrow-link mb-10"
     >
-      <ArrowLeft />
+      <ArrowLeft className="size-3.5" aria-hidden="true" />
       Volver a proyectos
     </button>
   );

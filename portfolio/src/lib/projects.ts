@@ -29,6 +29,10 @@ export type Project = {
   standalone?: boolean;
   /** Short status line shown on cards (e.g. "En diseño"). */
   status?: string;
+  /** Label above the title of a standalone card (e.g. "Concepto · I+D"). */
+  kind?: string;
+  /** Title of one entry of `features` to call out on the card. */
+  highlightFeature?: string;
   /** CSS object-position for the main image (useful for portraits). */
   imagePosition?: string;
   gallery?: { src: string; alt: string }[];
@@ -229,6 +233,8 @@ export const projects: Project[] = [
     imagePosition: "50% 20%",
     standalone: true,
     status: "En etapa de diseño",
+    kind: "Concepto · I+D",
+    highlightFeature: "Memoria individual y compartida",
     technologies: ["Python", "FastAPI", "PostgreSQL", "pgvector"],
     gallery: [
       { src: "/kira-frontal.webp", alt: "Kira, vista frontal" },

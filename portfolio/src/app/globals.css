@@ -430,6 +430,26 @@ a.pv-chip:active, button.pv-chip:active { transform: scale(0.97); }
 }
 .pv-arrow-link:active { transform: scale(0.97); }
 
+/* Stretched link: add it to the one link of a card (next to .pv-arrow-link)
+   and the whole card becomes clickable through the link's ::after. The link
+   must not be positioned and neither should its wrappers up to the card, so
+   the overlay anchors to the card. Links that must stay separately clickable
+   (demo, repo) keep position: relative with a higher z-index. */
+.pv-stretched { position: static; }
+.pv-stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+/* Focus ring around the whole card instead of only around the link. */
+.pv-stretched:focus-visible { outline: none; }
+.pv-stretched:focus-visible::after {
+  outline: 2px solid var(--pv-rose-200);
+  outline-offset: -5px;
+  border-radius: 28px;
+}
+
 .pv-eyebrow {
   margin: 0;
   font-size: 12px;

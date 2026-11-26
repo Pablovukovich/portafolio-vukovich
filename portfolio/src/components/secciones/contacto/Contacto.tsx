@@ -1,59 +1,126 @@
 "use client";
 
-import { Check, Send } from "lucide-react";
-import React, { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Check, CodeXml, Link2, LoaderCircle, Send, TriangleAlert } from "lucide-react";
+import { useState, type FocusEvent, type FormEvent, type ReactNode } from "react";
 
 import { Reveal } from "@/components/ui/reveal";
+import {
+  FIELDS,
+  HONEYPOT_FIELD,
+  LIMITS,
+  validateField,
+  type FieldErrors,
+  type FieldName,
+} from "@/lib/contact-validation";
+import { duration, ease } from "@/lib/motion";
+import { socialLinks } from "@/lib/social";
 
-type Status = "" | "sending" | "success" | "error";
+type Errors = FieldErrors;
+type Status = "idle" | "sending" | "success" | "error";
+
+function isFieldName(name: string): name is FieldName {
+  return (FIELDS as string[]).includes(name);
+}
+
+const fade = {
+  initial: { opacity: 0, y: -6 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0 },
+  transition: { duration: duration.fast, ease },
+};
 
 export const Contacto = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<Status>("");
-  const [feedback, setFeedback] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const [errors, setErrors] = useState<Errors>({});
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const sending = status === "sending";
 
+  // The form is uncontrolled: the browser owns the values and we read them
+  // from the form when validating or sending.
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (sending) return;
+    // A new attempt clears the previous result banner.
+    setStatus("idle");
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const values = {
+      name: String(data.get("name") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      message: String(data.get("message") ?? "").trim(),
+    };
+
+    const nextErrors: Errors = {};
+    for (const field of FIELDS) {
+      const error = validateField(field, values[field]);
+      if (error) nextErrors[field] = error;
+    }
+    setErrors(nextErrors);
+
+    const firstInvalid = FIELDS.find((field) => nextErrors[field]);
+    if (firstInvalid) {
+      (form.elements.namedItem(firstInvalid) as HTMLElement | null)?.focus();
+      return;
+    }
+
+    // Honeypot: a hidden field that people never fill. If it has a value it
+    // is a bot, so pretend it worked and send nothing.
+    if (String(data.get(HONEYPOT_FIELD) ?? "") !== "") {
+      setStatus("success");
+      form.reset();
+      return;
+    }
+
+    setStatus("sending");
     try {
-      setStatus("sending");
-      setFeedback("");
-
-      const formData = new FormData(e.currentTarget);
-      const dataToSend = {
-        name: formData.get("name") as string,
-        email: formData.get("email") as string,
-        message: formData.get("message") as string,
-      };
-
       const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dataToSend),
+        body: JSON.stringify(values),
       });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || "Error al enviar el mensaje.");
-      }
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
 
       setStatus("success");
-      setFeedback("¡Mensaje enviado! Te respondo pronto.");
-      setName("");
-      setEmail("");
-      setMessage("");
+      form.reset();
     } catch (error) {
-      console.error("Error capturado en el formulario:", error);
+      console.error("Error al enviar el formulario de contacto:", error);
       setStatus("error");
-      setFeedback(
-        error instanceof Error
-          ? error.message
-          : "Hubo un error al enviar el mensaje. Intenta nuevamente.",
-      );
     }
   };
+
+  // Check an email/message that has text once the person leaves the field.
+  const handleBlur = (event: FocusEvent<HTMLFormElement>) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+    if (!isFieldName(target.name) || !target.value.trim()) return;
+    const field = target.name;
+    setErrors((current) => ({ ...current, [field]: validateField(field, target.value) }));
+  };
+
+  // While typing: clear a shown error as soon as the field becomes valid, and
+  // drop an old success/error banner once the person edits again.
+  const handleInput = (event: FormEvent<HTMLFormElement>) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+    if (status === "success" || status === "error") setStatus("idle");
+    if (!isFieldName(target.name)) return;
+    const field = target.name;
+    setErrors((current) =>
+      current[field] ? { ...current, [field]: validateField(field, target.value) } : current,
+    );
+  };
+
+  const fieldProps = (name: FieldName) => ({
+    id: name,
+    name,
+    required: true,
+    maxLength: LIMITS[name],
+    "aria-invalid": errors[name] ? (true as const) : undefined,
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+    className: "pv-field",
+  });
 
   return (
     <Reveal>
@@ -68,82 +135,122 @@ export const Contacto = () => {
           <h2 className="font-display m-0 text-[clamp(56px,8vw,104px)] leading-[0.9] font-black tracking-[-0.03em]">
             <span className="pv-shimmer">Hablemos.</span>
           </h2>
-          <p className="m-0 max-w-[380px] text-[17px] leading-relaxed text-[#d9c2cb]">
+          <p className="m-0 max-w-[380px] text-[17px] leading-relaxed text-pv-text-lead">
             Escribime por acá y el mensaje llega directo a mi email.
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <a className="pv-chip" href="https://www.linkedin.com/in/pablo-vukovich/" target="_blank" rel="noreferrer">
+            <a className="pv-chip" href={socialLinks.linkedin} target="_blank" rel="noreferrer">
+              <Link2 className="size-3.5" aria-hidden="true" />
               LinkedIn
             </a>
-            <a className="pv-chip" href="https://github.com/Pablovukovich" target="_blank" rel="noreferrer">
+            <a className="pv-chip" href={socialLinks.github} target="_blank" rel="noreferrer">
+              <CodeXml className="size-3.5" aria-hidden="true" />
               GitHub
             </a>
           </div>
         </div>
 
-        <form className="relative flex flex-col gap-4" method="post" onSubmit={handleSubmit}>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Nombre" htmlFor="name">
+        <form
+          noValidate
+          aria-busy={sending}
+          className="relative flex flex-col gap-4"
+          onSubmit={handleSubmit}
+          onBlur={handleBlur}
+          onInput={handleInput}
+        >
+          {/* Honeypot: hidden from people and from assistive technology. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] size-0 overflow-hidden">
+            <label>
+              Sitio web
               <input
-                id="name"
-                name="name"
+                type="text"
+                name={HONEYPOT_FIELD}
+                tabIndex={-1}
+                autoComplete="off"
+                data-1p-ignore
+                data-lpignore="true"
+              />
+            </label>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field id="name" label="Nombre" error={errors.name}>
+              <input
+                {...fieldProps("name")}
                 autoComplete="name"
-                required
                 placeholder="Tu nombre"
-                className="pv-field"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
               />
             </Field>
-            <Field label="Email" htmlFor="email">
+            <Field id="email" label="Email" error={errors.email}>
               <input
-                id="email"
-                name="email"
+                {...fieldProps("email")}
                 type="email"
                 autoComplete="email"
-                required
                 placeholder="tu@email.com"
-                className="pv-field"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
               />
             </Field>
           </div>
-          <Field label="Mensaje" htmlFor="message">
+          <Field id="message" label="Mensaje" error={errors.message}>
             <textarea
-              id="message"
-              name="message"
+              {...fieldProps("message")}
               rows={6}
-              required
               placeholder="Contame sobre tu proyecto..."
               className="pv-field resize-y"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
             />
           </Field>
 
           <button
             type="submit"
             className="pv-btn pv-btn-primary min-h-[54px]! w-full"
-            disabled={status === "sending"}
+            disabled={sending}
           >
-            {status === "sending" ? "Enviando..." : "Enviar mensaje"}
-            <Send className="size-4" aria-hidden="true" />
+            {/* The label changes right away with the state (no exit animation
+                to wait for) and fades in from below. */}
+            <motion.span
+              key={sending ? "sending" : "idle"}
+              className="inline-flex items-center gap-2.5"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: duration.fast, ease }}
+            >
+              {sending ? (
+                <>
+                  Enviando...
+                  <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  Enviar mensaje
+                  <Send className="size-4" aria-hidden="true" />
+                </>
+              )}
+            </motion.span>
           </button>
 
-          {feedback ? (
-            <p
-              role="status"
-              className={
-                status === "success"
-                  ? "m-0 flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-[rgba(244,194,211,0.35)] bg-[rgba(244,194,211,0.12)] px-4 font-bold text-[#f4c2d3]"
-                  : "m-0 text-sm text-destructive"
-              }
-            >
-              {status === "success" ? <Check className="size-[18px]" aria-hidden="true" /> : null}
-              {feedback}
-            </p>
-          ) : null}
+          <AnimatePresence initial={false}>
+            {status === "success" ? (
+              <motion.p
+                key="success"
+                role="status"
+                {...fade}
+                className="m-0 flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-[rgba(244,194,211,0.35)] bg-[rgba(244,194,211,0.12)] px-4 font-bold text-pv-rose-200"
+              >
+                <Check className="size-[18px]" aria-hidden="true" />
+                ¡Mensaje enviado! Te respondo pronto.
+              </motion.p>
+            ) : null}
+            {status === "error" ? (
+              <motion.p
+                key="error"
+                role="alert"
+                {...fade}
+                className="m-0 flex items-start gap-2.5 rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-semibold text-destructive"
+              >
+                <TriangleAlert className="mt-0.5 size-4 flex-none" aria-hidden="true" />
+                No pude enviar el mensaje. Probá de nuevo en un rato o escribime por LinkedIn.
+              </motion.p>
+            ) : null}
+          </AnimatePresence>
         </form>
       </div>
     </Reveal>
@@ -151,20 +258,35 @@ export const Contacto = () => {
 };
 
 function Field({
+  id,
   label,
-  htmlFor,
+  error,
   children,
 }: {
+  id: string;
   label: string;
-  htmlFor: string;
-  children: React.ReactNode;
+  error?: string;
+  children: ReactNode;
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={htmlFor} className="text-[13px] font-bold text-[#e2ccd5]">
+      <label htmlFor={id} className="text-[13px] font-bold text-pv-text">
         {label}
       </label>
       {children}
+      <AnimatePresence initial={false}>
+        {error ? (
+          <motion.p
+            key="error"
+            id={`${id}-error`}
+            role="alert"
+            {...fade}
+            className="m-0 text-[13px] font-semibold text-destructive"
+          >
+            {error}
+          </motion.p>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

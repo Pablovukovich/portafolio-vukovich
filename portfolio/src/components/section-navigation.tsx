@@ -9,14 +9,22 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+
+import { scrollBehavior } from "@/lib/motion";
 
 export type SectionKey = "top" | "sobreMi" | "skills" | "proyectos" | "contacto";
 
 type SectionNavigationContextValue = {
   setSectionNode: (section: SectionKey, node: HTMLElement | null) => void;
   scrollToSection: (section: SectionKey) => void;
+  /**
+   * The home section that is being read right now (null in the hero, or on
+   * pages that have no sections, like a case study).
+   */
+  activeSection: SectionKey | null;
 };
 
 const SectionNavigationContext =
@@ -52,7 +60,7 @@ export function SectionNavigationProvider({ children }: PropsWithChildren) {
       const target = getSectionNode(section);
 
       if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         return;
       }
 
@@ -97,7 +105,7 @@ export function SectionNavigationProvider({ children }: PropsWithChildren) {
       const target = getSectionNode(pendingSection);
 
       if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         setPendingSection(null);
       }
     }, 80);
@@ -105,12 +113,65 @@ export function SectionNavigationProvider({ children }: PropsWithChildren) {
     return () => window.clearTimeout(timeout);
   }, [getSectionNode, pendingSection, pathname]);
 
+  // Scroll spy. The DOM is an external store: the active section is derived
+  // from where the registered sections are on screen, and we re-read it when
+  // the page scrolls or is resized. A section is "active" once its top has
+  // passed 40% of the viewport; at the very bottom, the last one is.
+  const subscribe = useCallback((onChange: () => void) => {
+    window.addEventListener("scroll", onChange, { passive: true });
+    window.addEventListener("resize", onChange);
+    // Also read once after mount, when a reload restores a scroll position,
+    // and whenever the page changes height (images loading, a banner growing)
+    // without any scroll or resize event.
+    const frame = window.requestAnimationFrame(onChange);
+    const observer = new ResizeObserver(onChange);
+    observer.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", onChange);
+      window.removeEventListener("resize", onChange);
+      window.cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, []);
+
+  const getActiveSection = useCallback((): SectionKey | null => {
+    const spied = [
+      ["sobreMi", sobreMiRef],
+      ["skills", skillsRef],
+      ["proyectos", proyectosRef],
+      ["contacto", contactoRef],
+    ] as const;
+    const anchor = window.innerHeight * 0.4;
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 4;
+
+    let active: SectionKey | null = null;
+    for (const [key, ref] of spied) {
+      const node = ref.current;
+      if (node && node.getBoundingClientRect().top <= anchor) active = key;
+    }
+    if (atBottom && contactoRef.current) active = "contacto";
+    return active;
+  }, []);
+
+  const activeSection = useSyncExternalStore(
+    subscribe,
+    getActiveSection,
+    () => null,
+  );
+
+  // The store only re-reads on scroll/resize, so off the home page ignore a
+  // value that was read before the sections unmounted.
+  const currentSection = pathname === "/" ? activeSection : null;
+
   const value = useMemo(
     () => ({
       setSectionNode,
       scrollToSection,
+      activeSection: currentSection,
     }),
-    [setSectionNode, scrollToSection],
+    [setSectionNode, scrollToSection, currentSection],
   );
 
   return (
